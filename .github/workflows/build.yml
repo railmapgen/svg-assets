@@ -36,7 +36,7 @@ jobs:
           token: ${{ secrets.RMG_BUILD_AND_RELEASE }}
       - uses: actions/setup-node@v6
         with:
-          node-version: '24'
+          node-version: '26'
       - run: npm ci
 
       - name: Build
