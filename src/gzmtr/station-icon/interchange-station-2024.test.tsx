@@ -1,4 +1,8 @@
-import InterchangeStation2024, { getTranslates, InterchangeStation2024Handle } from './interchange-station-2024';
+import InterchangeStation2024, {
+    getInteriorGaps,
+    getTranslates,
+    InterchangeStation2024Handle,
+} from './interchange-station-2024';
 import { ICON_FULL_HEIGHT, ICON_FULL_WIDTH } from '../constants';
 import { render } from '@testing-library/react';
 import { vi } from 'vitest';
@@ -8,6 +12,69 @@ const mockGetBBox = vi.fn();
 (SVGElement.prototype as any).getBBox = mockGetBBox;
 
 describe('InterchangeStation2024', () => {
+    describe('getInteriorGaps', () => {
+        it.each([
+            { size: 2, columns: 1, expected: [] },
+            { size: 3, columns: 1, expected: [] },
+            { size: 3, columns: 3, expected: [] },
+            { size: 4, columns: 2, expected: [[0, 0]] },
+            {
+                size: 8,
+                columns: 4,
+                expected: [
+                    [-1, 0],
+                    [0, 0],
+                    [1, 0],
+                ],
+            },
+            {
+                size: 9,
+                columns: 3,
+                expected: [
+                    [-0.5, -0.5],
+                    [0.5, -0.5],
+                    [-0.5, 0.5],
+                    [0.5, 0.5],
+                ],
+            },
+            {
+                size: 6,
+                columns: 4,
+                expected: [[0, 0]],
+            },
+            {
+                size: 5,
+                columns: 3,
+                expected: [
+                    [-0.5, 0],
+                    [0, 0],
+                    [0.5, 0],
+                ],
+            },
+            {
+                size: 8,
+                columns: 5,
+                expected: [
+                    [-0.5, 0],
+                    [0.5, 0],
+                ],
+            },
+        ])(
+            'calculates normalized hole centers for $size stations in $columns columns',
+            ({ size, columns, expected }) => {
+                expect(getInteriorGaps(size, columns)).toEqual(expected);
+            }
+        );
+
+        it('keeps normalized hole centers when a short row is top-heavy', () => {
+            expect(getInteriorGaps(5, 3, true)).toEqual([
+                [-0.5, 0],
+                [0, 0],
+                [0.5, 0],
+            ]);
+        });
+    });
+
     describe('InterchangeStation2024 - translate', () => {
         const normaliser = ([x, y]: [number, number]): [number, number] => [x / ICON_FULL_WIDTH, y / ICON_FULL_HEIGHT];
 
@@ -164,6 +231,82 @@ describe('InterchangeStation2024', () => {
             });
             expect(ref.current?.getTranslate()).toEqual([0, 0]);
             expect(ref.current?.target?.querySelectorAll('path').length).toBeGreaterThan(0);
+        });
+    });
+
+    it('fills only the three interior holes in a four-by-two layout', () => {
+        const { container } = render(
+            <svg>
+                <InterchangeStation2024
+                    stations={Array.from({ length: 8 }, (_, i) => ({
+                        strokeColour: '#008C95',
+                        lineNum: String(i + 1),
+                    }))}
+                    columns={4}
+                />
+            </svg>
+        );
+
+        const whiteHoleCircles = container.querySelectorAll('circle[fill="white"]');
+        expect(whiteHoleCircles).toHaveLength(3);
+        Array.from(whiteHoleCircles).forEach(circle => {
+            expect(Number(circle.getAttribute('r'))).toBeCloseTo(ICON_FULL_HEIGHT / 2);
+        });
+    });
+
+    it('fills all four interior holes in a three-by-three layout', () => {
+        const { container } = render(
+            <svg>
+                <InterchangeStation2024
+                    stations={Array.from({ length: 9 }, () => ({ strokeColour: '#008C95' }))}
+                    columns={3}
+                />
+            </svg>
+        );
+
+        const whiteHoleCircles = container.querySelectorAll('circle[fill="white"]');
+        expect(whiteHoleCircles).toHaveLength(4);
+        Array.from(whiteHoleCircles).forEach(circle => {
+            expect(Number(circle.getAttribute('r'))).toBeCloseTo(ICON_FULL_HEIGHT / 2);
+        });
+    });
+
+    it('does not extend row gaps over the outlines of a shorter row', () => {
+        const { container } = render(
+            <svg>
+                <InterchangeStation2024
+                    stations={Array.from({ length: 8 }, () => ({ strokeColour: '#008C95' }))}
+                    columns={5}
+                />
+            </svg>
+        );
+
+        const whiteHoleCircles = container.querySelectorAll('circle[fill="white"]');
+        expect(whiteHoleCircles).toHaveLength(2);
+        Array.from(whiteHoleCircles).forEach(circle => {
+            expect(Number(circle.getAttribute('r'))).toBeCloseTo(ICON_FULL_HEIGHT / 2);
+        });
+    });
+
+    it('finds staggered triangular holes in a two-plus-three layout', () => {
+        const { container } = render(
+            <svg>
+                <InterchangeStation2024
+                    stations={Array.from({ length: 5 }, () => ({ strokeColour: '#008C95' }))}
+                    columns={3}
+                />
+            </svg>
+        );
+
+        const whiteHoleCircles = container.querySelectorAll('circle[fill="white"]');
+        expect(whiteHoleCircles).toHaveLength(3);
+        expect(
+            Array.from(whiteHoleCircles)
+                .map(circle => Number(circle.getAttribute('cx')))
+                .sort((a, b) => a - b)
+        ).toEqual([expect.closeTo(-ICON_FULL_WIDTH / 2), 0, expect.closeTo(ICON_FULL_WIDTH / 2)]);
+        Array.from(whiteHoleCircles).forEach(circle => {
+            expect(Number(circle.getAttribute('r'))).toBeCloseTo(ICON_FULL_HEIGHT / 2);
         });
     });
 });

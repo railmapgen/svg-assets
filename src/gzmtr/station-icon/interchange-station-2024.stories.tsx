@@ -161,6 +161,8 @@ const stationOptions: Record<string, InterchangeStation2024Props['stations']> = 
             stnNum: '02',
         },
     ],
+    test1: [...GZSouth, ...GZSouth],
+    test2: [...GZSouth, ...GZSouth, GZSouth[0]],
 };
 
 export const InterchangeStation2024: Story = {

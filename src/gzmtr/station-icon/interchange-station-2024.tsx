@@ -83,6 +83,50 @@ const getIconComponent = (style?: 'gzmtr' | 'fmetro') => {
     return style === 'fmetro' ? FMetroStationIcon : StationIcon;
 };
 
+export const getInteriorGaps = (size: number, columns: number, topHeavy?: boolean): Coordinates[] => {
+    if (size <= 0 || columns <= 0) {
+        return [];
+    }
+
+    const actualColumns = Math.min(size, columns);
+    const rowCount = Math.ceil(size / actualColumns);
+    const remainder = size % actualColumns;
+    const shortRowIndex = topHeavy ? rowCount - 1 : 0;
+    const rowSizes = Array.from({ length: rowCount }, (_, row) =>
+        remainder && row === shortRowIndex ? remainder : actualColumns
+    );
+    const rows = rowSizes.map((count, row) => ({
+        y: row - (rowCount - 1) / 2,
+        xs: getArithmeticSeq(count, 1),
+    }));
+    const gaps: Coordinates[] = [];
+
+    for (let row = 1; row < rows.length; row++) {
+        const upper = rows[row - 1];
+        const lower = rows[row];
+        const rowGapXs = new Set<number>();
+        const findGaps = (xs: number[], otherXs: number[]) => {
+            const otherSet = new Set(otherXs);
+            for (let i = 1; i < xs.length; i++) {
+                const left = xs[i - 1];
+                const right = xs[i];
+                const midpoint = (left + right) / 2;
+                if ((otherSet.has(left) && otherSet.has(right)) || otherSet.has(midpoint)) {
+                    rowGapXs.add(midpoint);
+                }
+            }
+        };
+
+        findGaps(upper.xs, lower.xs);
+        findGaps(lower.xs, upper.xs);
+        Array.from(rowGapXs)
+            .sort((a, b) => a - b)
+            .forEach(x => gaps.push([x, (upper.y + lower.y) / 2]));
+    }
+
+    return gaps;
+};
+
 const BORDER_WIDTH = ICON_STROKE_WIDTH * 7;
 const OSI_BORDER_WIDTH = ICON_STROKE_WIDTH * 2.2;
 
@@ -187,10 +231,16 @@ export default forwardRef<InterchangeStation2024Handle, InterchangeStation2024Pr
             {/* osi dashed line */}
             {showOSILink && <OSILink position={osiPosition} />}
 
-            {/* To cover the grey area between stations. */}
-            {stations.length && (
-                <rect fill="white" x={-12} y={translates[0][1]} width={24} height={-translates[0][1] * 2} />
-            )}
+            {/* Fill each interior gap enclosed by adjacent pairs or staggered triples of stations. */}
+            {getInteriorGaps(stations.length, columns, topHeavy).map(([x, y]) => (
+                <circle
+                    key={`${x}-${y}`}
+                    fill="white"
+                    cx={x * ICON_FULL_WIDTH}
+                    cy={y * ICON_FULL_HEIGHT}
+                    r={ICON_FULL_HEIGHT / 2}
+                />
+            ))}
 
             {stations.map(({ style, ...otherStationProps }, i) => {
                 const StationNumberComponent = style === 'fmetro' ? FMetroStationNumber : StationNumber;
