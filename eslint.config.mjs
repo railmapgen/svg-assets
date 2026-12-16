@@ -5,7 +5,7 @@ import path from 'node:path';
 import { FlatCompat } from '@eslint/eslintrc';
 import eslint from '@eslint/js';
 import tseslint from 'typescript-eslint';
-import react from 'eslint-plugin-react';
+import react from '@eslint-react/eslint-plugin';
 import prettier from 'eslint-plugin-prettier';
 import storybook from 'eslint-plugin-storybook';
 
@@ -25,16 +25,7 @@ export default tseslint.config(
         },
     },
     {
-        files: ['**/*.{js,jsx,ts,tsx}'],
-        extends: [...compat.config(react.configs.recommended), ...compat.config(react.configs['jsx-runtime'])],
-        settings: {
-            react: {
-                version: 'detect',
-            },
-        },
-    },
-    {
-        plugins: { prettier },
+        plugins: { '@eslint-react': react, prettier },
         rules: {
             'prettier/prettier': [
                 'error',

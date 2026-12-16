@@ -1,4 +1,4 @@
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 import infoJson from '../info.json';
 import { TextEncoder } from 'util';
 
