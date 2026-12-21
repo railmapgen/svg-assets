@@ -55,6 +55,7 @@ Import from `@railmapgen/svg-assets/gzmtr` or use the `GZMTR` namespace from the
 |---|---|---|
 | `StationNumber` | GZMTR station shape with optional line and station numbers | `strokeColour`, `lineNum`, `stnNum`, `passed`, `size` (`sm`, `md`, `lg`), `classNames`, `textProps` |
 | `InterchangeStation2024` | Arranges multiple station numbers into an interchange badge | `stations`, `columns`, `topHeavy`, `anchorAt`, `osiPosition` |
+| `ConnectingStation2026` | Compounds two interchange station sets with a connector | `stations` (pair of sets), `connection`, `distance`, `columns`, `topHeavy`, `anchorAt` |
 | `LineIcon` | GZMTR line badge, choosing a layout based on the line names | `zhName`, `enName`, `foregroundColour`, `backgroundColour`, `passed`, `spanDigits`, `classNames`, `textProps` |
 | `MidpointStation` | Midpoint-station icon and label | `clockwise`, `anchorAt` (`text` or `circle`) |
 | `AirportIcon` | Airport pictogram | SVG `<svg>` props |
@@ -78,7 +79,59 @@ const stations = [
 
 The `stations` entries support `style: 'gzmtr' | 'fmetro'` to select the station-number design. `columns` controls the maximum stations per row; `osiPosition="left"` or `"right"` enables the OSI link for a two-station, one-column layout.
 
-GZMTR also exports the TypeScript types `Coordinates` and `InterchangeStation2024Handle` from its subpath.
+`ConnectingStation2026` accepts two station sets. `connection` is `[horizontalPosition, verticalPosition]`, where horizontal is `'left' | 'right'` and vertical is `'above' | 'below'`. `columns` and `topHeavy` each accept one value per set. Its optional `anchorAt` indexes a station in the first set; that station becomes the origin for the compound layout while the relative placement of the second set stays unchanged.
+
+### Imperative handles
+
+Both compound station components accept a React ref:
+
+- `InterchangeStation2024Handle` exposes `target` and station-number `children` elements, `getCoordinates()` for the set's station-center layout coordinates, `getTranslate()` for the set's group offset, and `getCorrectedBBox()` for its corrected bounding box.
+- `ConnectingStation2026Handle` exposes `getCoordinates()` and `getCorrectedBBox()`. Each returns a pair in first-set/second-set order; coordinates and boxes reflect the sets' placed positions in the compound component.
+
+```tsx
+import { useEffect, useRef } from 'react';
+import { GZMTR } from '@railmapgen/svg-assets';
+import type {
+    ConnectingStation2026Handle,
+    InterchangeStation2024Handle,
+} from '@railmapgen/svg-assets/gzmtr';
+
+function StationBadgeHandles() {
+    const interchangeRef = useRef<InterchangeStation2024Handle>(null);
+    const connectingRef = useRef<ConnectingStation2026Handle>(null);
+    const station = { lineNum: '2', stnNum: '01', strokeColour: '#00629B' };
+
+    useEffect(() => {
+        const interchange = interchangeRef.current;
+        if (interchange) {
+            const box = interchange.getCorrectedBBox();
+            const coordinates = interchange.getCoordinates();
+            const offset = interchange.getTranslate();
+            // Use the single-set measurements as needed.
+        }
+
+        const connecting = connectingRef.current;
+        if (connecting) {
+            const [firstBox, secondBox] = connecting.getCorrectedBBox();
+            const [firstCoordinates, secondCoordinates] = connecting.getCoordinates();
+            // Each pair is ordered first set, second set.
+        }
+    }, []);
+
+    return (
+        <svg>
+            <GZMTR.InterchangeStation2024 ref={interchangeRef} stations={[station]} />
+            <GZMTR.ConnectingStation2026
+                ref={connectingRef}
+                stations={[[station], [station]]}
+                connection={['right', 'below']}
+            />
+        </svg>
+    );
+}
+```
+
+GZMTR also exports the TypeScript types `Coordinates`, `InterchangeStation2024Handle`, `ConnectingStation2026Handle`, and `ConnectingStation2026Props` from its subpath.
 
 ### FMetro
 

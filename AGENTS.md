@@ -4,7 +4,7 @@
 
 This repository provides reusable SVG components for railway route maps: station shapes and numbered stations, line badges, interchange and midpoint layouts, and pictorial icons such as airport, railway, intercity, Disney, and high-speed-rail icons. Components are React + TypeScript and render SVG; preserve that model rather than introducing raster assets or unrelated rendering systems.
 
-Treat ordinary map elements as **plane-geometry problems**, not as visual-alignment problems. The pictorial icons are the exception: their artwork may be designed as visual illustrations, but their placement within map layouts still follows the geometry rules below.
+Treat ordinary map elements as **analytic-geometry problems**, not as visual-alignment problems. The pictorial icons are the exception: their artwork may be designed as visual illustrations, but their placement within map layouts still follows the geometry rules below.
 
 When changing or adding a component, keep geometry and appearance separate:
 
@@ -24,7 +24,7 @@ When arranging multiple components, calculate their positions from dimensions an
 - `src/*/index.ts` files define system-level public exports. Add a component to the appropriate entry point as well as implementing it; package build entries are configured in `tsdown.config.mts`.
 - `.storybook/` configures the Storybook catalog and an SVG wrapper with a centered coordinate grid for inspecting component geometry.
 
-Existing examples of the geometry-first approach include `src/gzmtr/constants.ts` (icon dimensions derived from base dimensions and stroke width) and the normalized layout helpers in `src/gzmtr/station-icon/interchange-station-2024.tsx`. Keep normalized coordinates distinct from final SVG coordinates, and scale by the relevant width/height constants at the rendering boundary.
+Existing examples of the analytic-geometry-first approach include `src/gzmtr/constants.ts` (icon dimensions derived from base dimensions and stroke width) and the normalized layout helpers in `src/gzmtr/station-icon/interchange-station-2024.tsx`. Keep normalized coordinates distinct from final SVG coordinates, and scale by the relevant width/height constants at the rendering boundary.
 
 ## Implementation conventions
 

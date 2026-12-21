@@ -3,7 +3,7 @@ import FMetroStationIcon from '../../fmetro/station-icon/station-icon';
 import StationIcon from './station-icon';
 import FMetroStationNumber from '../../fmetro/station-icon/station-number';
 import StationNumber from './station-number';
-import { forwardRef, SVGProps, useEffect, useImperativeHandle, useMemo, useRef } from 'react';
+import { forwardRef, type ReactNode, type SVGProps, useEffect, useImperativeHandle, useMemo, useRef } from 'react';
 import OSILink from './osi-link';
 import { GenericStationNumberProps } from './generic-station-number';
 
@@ -127,13 +127,37 @@ export const getInteriorGaps = (size: number, columns: number, topHeavy?: boolea
     return gaps;
 };
 
-const BORDER_WIDTH = ICON_STROKE_WIDTH * 7;
-const OSI_BORDER_WIDTH = ICON_STROKE_WIDTH * 2.2;
+export const BORDER_WIDTH = ICON_STROKE_WIDTH * 7;
+export const WHITE_BORDER_WIDTH = ICON_STROKE_WIDTH * 2.6;
+export const EFFECTIVE_BORDER_WIDTH = (BORDER_WIDTH - WHITE_BORDER_WIDTH) / 2;
 
-export default forwardRef<InterchangeStation2024Handle, InterchangeStation2024Props>(function InterchangeStation2024(
-    { stations, classNames, textProps, columns = 2, topHeavy, anchorAt, osiPosition, children, ...others },
-    ref
-) {
+type InterchangeStation2024LayoutProps = Pick<
+    InterchangeStation2024Props,
+    'stations' | 'classNames' | 'textProps' | 'columns' | 'topHeavy' | 'anchorAt' | 'osiPosition'
+>;
+
+interface InterchangeStation2024Layers {
+    border: ReactNode;
+    content: ReactNode;
+    transform: string;
+}
+
+export type InterchangeStation2024CoordinatesHandle = Pick<InterchangeStation2024Handle, 'getCoordinates'>;
+
+interface InterchangeStation2024CompositionProps extends InterchangeStation2024LayoutProps {
+    transform?: string;
+    children: (layers: InterchangeStation2024Layers) => ReactNode;
+}
+
+const useInterchangeStation2024Layers = ({
+    stations,
+    classNames,
+    textProps,
+    columns = 2,
+    topHeavy,
+    anchorAt,
+    osiPosition,
+}: InterchangeStation2024LayoutProps) => {
     const translates = useMemo(
         () => getTranslates(stations.length, columns, topHeavy),
         [stations.length, columns, topHeavy]
@@ -151,7 +175,6 @@ export default forwardRef<InterchangeStation2024Handle, InterchangeStation2024Pr
         }
     }, [translates, anchorAt]);
 
-    const gEl = useRef<SVGGElement>(null);
     const stationNumberRefs = useRef<(SVGGElement | null)[]>([]);
 
     useEffect(() => {
@@ -159,38 +182,8 @@ export default forwardRef<InterchangeStation2024Handle, InterchangeStation2024Pr
     }, [stations.length]);
 
     const showOSILink = stations.length === 2 && columns === 1 && !!osiPosition;
-
-    useImperativeHandle(
-        ref,
-        () => ({
-            target: gEl.current,
-            children: stationNumberRefs.current,
-            getCoordinates: () => translates,
-            getCorrectedBBox: () => {
-                const bBox = gEl.current?.getBBox() ?? ({ x: 0, y: 0, width: 0, height: 0 } as SVGRect);
-                bBox.y -= BORDER_WIDTH / 2;
-                bBox.height += BORDER_WIDTH;
-                if (showOSILink) {
-                    if (osiPosition === 'left') {
-                        bBox.x -= OSI_BORDER_WIDTH / 2;
-                    } else {
-                        bBox.x -= BORDER_WIDTH / 2;
-                    }
-                    bBox.width += OSI_BORDER_WIDTH / 2 + BORDER_WIDTH / 2;
-                } else {
-                    bBox.x -= BORDER_WIDTH / 2;
-                    bBox.width += BORDER_WIDTH;
-                }
-                return bBox;
-            },
-            getTranslate: () => [groupX, groupY],
-        }),
-        [translates, groupX, groupY, gEl.current, stationNumberRefs.current, osiPosition]
-    );
-
-    return (
-        <g ref={gEl} transform={`translate(${groupX},${groupY})`} {...others}>
-            {/* grey border */}
+    const border = (
+        <>
             {stations.map(({ style }, i) => {
                 const IconComponent = getIconComponent(style);
                 return (
@@ -203,18 +196,18 @@ export default forwardRef<InterchangeStation2024Handle, InterchangeStation2024Pr
                     />
                 );
             })}
-
-            {/* osi grey border */}
             {showOSILink && (
                 <OSILink
                     position={osiPosition}
                     r={ICON_FULL_WIDTH / 2.9}
-                    strokeWidth={OSI_BORDER_WIDTH}
+                    strokeWidth={EFFECTIVE_BORDER_WIDTH}
                     strokeDasharray={undefined}
                 />
             )}
-
-            {/* white gap */}
+        </>
+    );
+    const content = (
+        <>
             {stations.map(({ style }, i) => {
                 const IconComponent = getIconComponent(style);
                 return (
@@ -222,16 +215,14 @@ export default forwardRef<InterchangeStation2024Handle, InterchangeStation2024Pr
                         key={i}
                         stroke="white"
                         filled
-                        strokeWidth={ICON_STROKE_WIDTH * 2.6}
+                        strokeWidth={WHITE_BORDER_WIDTH}
                         transform={`translate(${translates[i][0]},${translates[i][1]})`}
                     />
                 );
             })}
 
-            {/* osi dashed line */}
             {showOSILink && <OSILink position={osiPosition} />}
 
-            {/* Fill each interior gap enclosed by adjacent pairs or staggered triples of stations. */}
             {getInteriorGaps(stations.length, columns, topHeavy).map(([x, y]) => (
                 <circle
                     key={`${x}-${y}`}
@@ -257,7 +248,67 @@ export default forwardRef<InterchangeStation2024Handle, InterchangeStation2024Pr
                     />
                 );
             })}
+        </>
+    );
 
+    return { translates, groupX, groupY, showOSILink, stationNumberRefs, border, content };
+};
+
+export const InterchangeStation2024Composition = forwardRef<
+    InterchangeStation2024CoordinatesHandle,
+    InterchangeStation2024CompositionProps
+>(function InterchangeStation2024Composition({ children, transform, ...props }, ref) {
+    const { translates, groupX, groupY, border, content } = useInterchangeStation2024Layers(props);
+
+    useImperativeHandle(ref, () => ({ getCoordinates: () => translates }), [translates]);
+
+    return children({
+        border,
+        content,
+        transform: transform ?? `translate(${groupX},${groupY})`,
+    });
+});
+
+export default forwardRef<InterchangeStation2024Handle, InterchangeStation2024Props>(function InterchangeStation2024(
+    { stations, classNames, textProps, columns = 2, topHeavy, anchorAt, osiPosition, children, ...others },
+    ref
+) {
+    const { translates, groupX, groupY, showOSILink, stationNumberRefs, border, content } =
+        useInterchangeStation2024Layers({ stations, classNames, textProps, columns, topHeavy, anchorAt, osiPosition });
+    const gEl = useRef<SVGGElement>(null);
+
+    useImperativeHandle(
+        ref,
+        () => ({
+            target: gEl.current,
+            children: stationNumberRefs.current,
+            getCoordinates: () => translates,
+            getCorrectedBBox: () => {
+                const bBox = gEl.current?.getBBox() ?? ({ x: 0, y: 0, width: 0, height: 0 } as SVGRect);
+                bBox.y -= BORDER_WIDTH / 2;
+                bBox.height += BORDER_WIDTH;
+                if (showOSILink) {
+                    if (osiPosition === 'left') {
+                        bBox.x -= EFFECTIVE_BORDER_WIDTH / 2;
+                    } else {
+                        bBox.x -= BORDER_WIDTH / 2;
+                    }
+                    bBox.width += EFFECTIVE_BORDER_WIDTH / 2 + BORDER_WIDTH / 2;
+                } else {
+                    bBox.x -= BORDER_WIDTH / 2;
+                    bBox.width += BORDER_WIDTH;
+                }
+                return bBox;
+            },
+            getTranslate: () => [groupX, groupY],
+        }),
+        [translates, groupX, groupY, stationNumberRefs.current, osiPosition, showOSILink]
+    );
+
+    return (
+        <g ref={gEl} transform={`translate(${groupX},${groupY})`} {...others}>
+            {border}
+            {content}
             {children}
         </g>
     );

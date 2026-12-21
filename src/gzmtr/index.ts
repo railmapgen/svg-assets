@@ -9,13 +9,20 @@ import InterchangeStation2024, {
 } from './station-icon/interchange-station-2024';
 import StationNumber from './station-icon/station-number';
 import MidpointStation from './midpoint/midpoint-station';
+import ConnectingStation2026, {
+    type ConnectingStation2026Handle,
+    type ConnectingStation2026Props,
+} from './station-icon/connecting-station-2026';
 
 export {
     LineIcon,
     StationNumber,
     InterchangeStation2024,
+    ConnectingStation2026,
     type Coordinates,
     type InterchangeStation2024Handle,
+    type ConnectingStation2026Handle,
+    type ConnectingStation2026Props,
     MidpointStation,
     AirportIcon,
     IntercityIcon,
