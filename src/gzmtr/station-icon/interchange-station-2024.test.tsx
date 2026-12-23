@@ -1,15 +1,15 @@
+import { render } from '@testing-library/react';
+import { createRef } from 'react';
+import { vi } from 'vitest';
+import { ICON_FULL_HEIGHT, ICON_FULL_WIDTH } from '../constants';
 import InterchangeStation2024, {
     getInteriorGaps,
     getTranslates,
-    InterchangeStation2024Handle,
+    type InterchangeStation2024Handle,
 } from './interchange-station-2024';
-import { ICON_FULL_HEIGHT, ICON_FULL_WIDTH } from '../constants';
-import { render } from '@testing-library/react';
-import { vi } from 'vitest';
-import { createRef } from 'react';
 
 const mockGetBBox = vi.fn();
-(SVGElement.prototype as any).getBBox = mockGetBBox;
+Object.defineProperty(SVGElement.prototype, 'getBBox', { configurable: true, value: mockGetBBox });
 
 describe('InterchangeStation2024', () => {
     describe('getInteriorGaps', () => {
@@ -199,11 +199,11 @@ describe('InterchangeStation2024', () => {
 
     describe('InterchangeStation2024 - handle', () => {
         it('Can forward ref and get imperative handle', () => {
-            mockGetBBox.mockReturnValue({ width: 14 });
+            mockGetBBox.mockReturnValue(new DOMRect(0, 0, 14, 0));
 
             const ref = createRef<InterchangeStation2024Handle>();
             render(
-                <svg>
+                <svg role="img" aria-label="Test SVG">
                     <InterchangeStation2024
                         ref={ref}
                         stations={[
@@ -223,7 +223,7 @@ describe('InterchangeStation2024', () => {
             );
 
             expect(ref.current?.getCoordinates()).toHaveLength(2);
-            expect(ref.current?.getCorrectedBBox()).toEqual({
+            expect(ref.current?.getCorrectedBBox()).toMatchObject({
                 x: expect.any(Number),
                 y: expect.any(Number),
                 width: expect.any(Number),
@@ -236,7 +236,7 @@ describe('InterchangeStation2024', () => {
 
     it('fills only the three interior holes in a four-by-two layout', () => {
         const { container } = render(
-            <svg>
+            <svg role="img" aria-label="Test SVG">
                 <InterchangeStation2024
                     stations={Array.from({ length: 8 }, (_, i) => ({
                         strokeColour: '#008C95',
@@ -256,7 +256,7 @@ describe('InterchangeStation2024', () => {
 
     it('fills all four interior holes in a three-by-three layout', () => {
         const { container } = render(
-            <svg>
+            <svg role="img" aria-label="Test SVG">
                 <InterchangeStation2024
                     stations={Array.from({ length: 9 }, () => ({ strokeColour: '#008C95' }))}
                     columns={3}
@@ -273,7 +273,7 @@ describe('InterchangeStation2024', () => {
 
     it('does not extend row gaps over the outlines of a shorter row', () => {
         const { container } = render(
-            <svg>
+            <svg role="img" aria-label="Test SVG">
                 <InterchangeStation2024
                     stations={Array.from({ length: 8 }, () => ({ strokeColour: '#008C95' }))}
                     columns={5}
@@ -290,7 +290,7 @@ describe('InterchangeStation2024', () => {
 
     it('finds staggered triangular holes in a two-plus-three layout', () => {
         const { container } = render(
-            <svg>
+            <svg role="img" aria-label="Test SVG">
                 <InterchangeStation2024
                     stations={Array.from({ length: 5 }, () => ({ strokeColour: '#008C95' }))}
                     columns={3}

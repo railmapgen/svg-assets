@@ -1,12 +1,12 @@
-import { SVGProps, forwardRef, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
-import { ICON_FULL_HEIGHT, ICON_FULL_WIDTH, ICON_HEIGHT, ICON_STROKE_WIDTH, Position } from '../constants';
+import { forwardRef, type SVGProps, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
+import { ICON_FULL_HEIGHT, ICON_FULL_WIDTH, ICON_HEIGHT, ICON_STROKE_WIDTH, type Position } from '../constants';
 import {
     BORDER_WIDTH,
+    type Coordinates,
     EFFECTIVE_BORDER_WIDTH,
-    Coordinates,
     InterchangeStation2024Composition,
-    InterchangeStation2024CoordinatesHandle,
-    InterchangeStation2024Props,
+    type InterchangeStation2024CoordinatesHandle,
+    type InterchangeStation2024Props,
     WHITE_BORDER_WIDTH,
 } from './interchange-station-2024';
 

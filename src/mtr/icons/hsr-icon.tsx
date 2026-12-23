@@ -1,4 +1,4 @@
-import { SVGProps } from 'react';
+import type { SVGProps } from 'react';
 import { NAVY } from '../constants';
 
 export default function HsrIcon(props: SVGProps<SVGSVGElement>) {
@@ -9,6 +9,8 @@ export default function HsrIcon(props: SVGProps<SVGSVGElement>) {
             width={50}
             height={50}
             fill={NAVY}
+            role="img"
+            aria-label="High-speed rail"
             {...props}
         >
             <path d="M-29.339 0h58.678v58.678h-58.678z" />

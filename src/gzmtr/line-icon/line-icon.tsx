@@ -1,8 +1,8 @@
-import { forwardRef, memo, SVGProps } from 'react';
-import LineIconSpan from './line-icon-span';
-import { ColourHex, MonoColour } from '@railmapgen/rmg-palette-resources';
-import LineIconNumber from './line-icon-number';
+import type { ColourHex, MonoColour } from '@railmapgen/rmg-palette-resources';
+import { forwardRef, memo, type SVGProps } from 'react';
 import LineIconLong from './line-icon-long';
+import LineIconNumber from './line-icon-number';
+import LineIconSpan from './line-icon-span';
 import LineIconText from './line-icon-text';
 import { getCommonStarts, getLeadingDigits } from './utils';
 

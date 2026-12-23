@@ -1,5 +1,5 @@
+import { forwardRef, type SVGProps } from 'react';
 import MidpointIcon from './midpoint-icon';
-import { forwardRef, SVGProps } from 'react';
 
 type MidpointStationProps = {
     clockwise?: boolean;

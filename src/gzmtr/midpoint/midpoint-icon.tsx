@@ -1,4 +1,4 @@
-import { SVGProps } from 'react';
+import type { SVGProps } from 'react';
 
 const R = 9;
 const GAP_ANGEL = (10 * Math.PI) / 180;

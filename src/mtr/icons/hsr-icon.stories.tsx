@@ -1,5 +1,5 @@
+import type { StoryObj } from '@storybook/react-vite';
 import HsrIconComponent from './hsr-icon';
-import { StoryObj } from '@storybook/react-vite';
 import '../../index.css';
 
 export default {

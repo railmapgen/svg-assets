@@ -1,5 +1,5 @@
+import type { StoryObj } from '@storybook/react-vite';
 import MidpointStationComponent from './midpoint-station';
-import { StoryObj } from '@storybook/react-vite';
 
 export default {
     title: 'GZMTR/Midpoint Station',

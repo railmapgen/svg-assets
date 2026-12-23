@@ -1,5 +1,5 @@
-import { ICON_FULL_WIDTH, ICON_STROKE_WIDTH, Position } from '../constants';
-import { SVGProps } from 'react';
+import type { SVGProps } from 'react';
+import { ICON_FULL_WIDTH, ICON_STROKE_WIDTH, type Position } from '../constants';
 
 type OSILinkProps = {
     position: Position;

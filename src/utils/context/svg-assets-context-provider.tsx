@@ -1,5 +1,5 @@
+import { type PropsWithChildren, useState } from 'react';
 import SvgAssetsContext from './svg-assets-context';
-import { PropsWithChildren, useState } from 'react';
 
 export default function SvgAssetsContextProvider({ children }: PropsWithChildren) {
     const [updateId, setUpdateId] = useState(Math.random());

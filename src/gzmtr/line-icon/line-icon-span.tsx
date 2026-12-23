@@ -1,9 +1,9 @@
-import { forwardRef, useEffect, useRef, useState } from 'react';
-import { LineIconProps } from './line-icon';
 import { MonoColour } from '@railmapgen/rmg-palette-resources';
-import InterchangeBox from './interchange-box';
-import { getCommonStarts, getLeadingDigits, MAX_TEXT_WIDTH } from './utils';
 import clsx from 'clsx';
+import { forwardRef, useEffect, useRef, useState } from 'react';
+import InterchangeBox from './interchange-box';
+import type { LineIconProps } from './line-icon';
+import { getCommonStarts, getLeadingDigits, MAX_TEXT_WIDTH } from './utils';
 
 const getSpanningPart = (zhName: string, enName: string) => {
     const leadingDigits = getLeadingDigits(zhName);

@@ -1,4 +1,4 @@
-import { Fragment, PropsWithChildren } from 'react';
+import { Fragment, type PropsWithChildren } from 'react';
 
 const WIDTH = 200;
 const PADDED_WIDTH = WIDTH * 1.1;
@@ -14,6 +14,8 @@ export default function SvgWrapper(props: PropsWithChildren) {
             xmlnsXlink="http://www.w3.org/1999/xlink"
             viewBox={`-${START} -${START} ${PADDED_WIDTH} ${PADDED_WIDTH}`}
             height="90vh"
+            role="img"
+            aria-label="SVG component preview"
         >
             <g fontSize={10}>
                 {POINTS.map(x => (

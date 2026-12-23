@@ -1,6 +1,6 @@
-import LineIconComponent, { LineIconProps } from './line-icon';
-import { StoryObj } from '@storybook/react-vite';
 import { MonoColour } from '@railmapgen/rmg-palette-resources';
+import type { StoryObj } from '@storybook/react-vite';
+import LineIconComponent, { type LineIconProps } from './line-icon';
 
 export default {
     title: 'GZMTR/Line Icon',

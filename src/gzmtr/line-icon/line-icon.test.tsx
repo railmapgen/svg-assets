@@ -1,20 +1,20 @@
-import LineIcon from './line-icon';
-import { render, screen, within } from '@testing-library/react';
 import { MonoColour } from '@railmapgen/rmg-palette-resources';
-import { expect, vi } from 'vitest';
+import { render, screen, within } from '@testing-library/react';
 import { createRef } from 'react';
+import { expect, vi } from 'vitest';
+import LineIcon from './line-icon';
 
 const mockGetBBox = vi.fn();
-(SVGElement.prototype as any).getBBox = mockGetBBox;
+Object.defineProperty(SVGElement.prototype, 'getBBox', { configurable: true, value: mockGetBBox });
 
 describe('GZMTR - LineIcon', () => {
     beforeEach(() => {
-        mockGetBBox.mockReturnValue({ width: 0 });
+        mockGetBBox.mockReturnValue(new DOMRect(0, 0, 0, 0));
     });
 
     it('Can render line icon for passed station as expected', () => {
         const { container } = render(
-            <svg>
+            <svg role="img" aria-label="Test SVG">
                 <LineIcon
                     zhName="18号线"
                     enName="Line 18"
@@ -36,7 +36,7 @@ describe('GZMTR - LineIcon', () => {
 
     it('Can render type 1 line icon as expected', () => {
         render(
-            <svg>
+            <svg role="img" aria-label="Test SVG">
                 <LineIcon
                     zhName="18号线"
                     enName="Line 18"
@@ -47,7 +47,9 @@ describe('GZMTR - LineIcon', () => {
         );
 
         // text is separated in 3 elements
-        expect(within(screen.getByText('18').parentElement!).getByText('号线')).toBeInTheDocument();
+        const digitGroup = screen.getByText('18').parentElement;
+        if (!digitGroup) throw new Error('Expected the digit text to have a parent group');
+        expect(within(digitGroup).getByText('号线')).toBeInTheDocument();
         expect(screen.getByText('18').tagName).toBe('text');
         expect(screen.getByText('号线').tagName).toBe('text');
         expect(screen.getByText('Line 18').tagName).toBe('text');
@@ -55,7 +57,7 @@ describe('GZMTR - LineIcon', () => {
 
     it('Can render type 1 line icon with digits spanning as expected', () => {
         render(
-            <svg>
+            <svg role="img" aria-label="Test SVG">
                 <LineIcon
                     zhName="18号线"
                     enName="Line 18"
@@ -76,7 +78,7 @@ describe('GZMTR - LineIcon', () => {
 
     it('Can render type 2 line icon as expected', () => {
         render(
-            <svg>
+            <svg role="img" aria-label="Test SVG">
                 <LineIcon
                     zhName="APM线"
                     enName="APM Line"
@@ -96,7 +98,7 @@ describe('GZMTR - LineIcon', () => {
 
     it('Can render type 3 line icon as expected', () => {
         render(
-            <svg>
+            <svg role="img" aria-label="Test SVG">
                 <LineIcon
                     zhName="佛山2号线"
                     enName="Foshan Line 2"
@@ -111,10 +113,10 @@ describe('GZMTR - LineIcon', () => {
     });
 
     it('Can render type 3 line icon with extra long name as expected', () => {
-        mockGetBBox.mockReturnValue({ width: 50 });
+        mockGetBBox.mockReturnValue(new DOMRect(0, 0, 50, 0));
 
         render(
-            <svg>
+            <svg role="img" aria-label="Test SVG">
                 <LineIcon
                     zhName="海珠有轨1号线"
                     enName="THZ1"
@@ -130,7 +132,7 @@ describe('GZMTR - LineIcon', () => {
     it('Can forward ref to internal g element', () => {
         const ref = createRef<SVGGElement>();
         render(
-            <svg>
+            <svg role="img" aria-label="Test SVG">
                 <LineIcon
                     ref={ref}
                     zhName="18号线"
@@ -145,7 +147,7 @@ describe('GZMTR - LineIcon', () => {
 
     it('Can apply props on text elements', () => {
         render(
-            <svg>
+            <svg role="img" aria-label="Test SVG">
                 <LineIcon
                     zhName="佛山2号线"
                     enName="Foshan Line 2"

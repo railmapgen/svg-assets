@@ -1,17 +1,31 @@
-import StationNumber from './station-number';
 import { fireEvent, render, screen } from '@testing-library/react';
-import { vi } from 'vitest';
-import SvgAssetsContextProvider from '../../utils/context/svg-assets-context-provider';
 import { useContext } from 'react';
+import { vi } from 'vitest';
 import SvgAssetsContext from '../../utils/context/svg-assets-context';
+import SvgAssetsContextProvider from '../../utils/context/svg-assets-context-provider';
 import { TEXT_MAX_WIDTH } from './generic-station-number';
+import StationNumber from './station-number';
 
 const getScaleFromTransform = (transformAttr?: string | null) => {
     return transformAttr?.match(/scale\(([\d.]+)\)/)?.[1];
 };
 
 const mockGetBBox = vi.fn();
-(SVGElement.prototype as any).getBBox = mockGetBBox;
+Object.defineProperty(SVGElement.prototype, 'getBBox', { configurable: true, value: mockGetBBox });
+
+const TestComponent = () => {
+    const { update } = useContext(SvgAssetsContext);
+    return (
+        <div>
+            <button type="button" onClick={update}>
+                Update
+            </button>
+            <svg role="img" aria-label="Test SVG">
+                <StationNumber lineNum="7" stnNum="01-6" strokeColour="red" />
+            </svg>
+        </div>
+    );
+};
 
 describe('GZMTR - StationNumber', () => {
     beforeEach(() => {
@@ -19,10 +33,10 @@ describe('GZMTR - StationNumber', () => {
     });
 
     it('#5 Can apply same scale to both line and stn numbers when both have char length 2', async () => {
-        mockGetBBox.mockReturnValueOnce({ width: 20 }); // mock line num bbox
-        mockGetBBox.mockReturnValueOnce({ width: 14 }); // mock stn num bbox
+        mockGetBBox.mockReturnValueOnce(new DOMRect(0, 0, 20, 0)); // mock line num bbox
+        mockGetBBox.mockReturnValueOnce(new DOMRect(0, 0, 14, 0)); // mock stn num bbox
         render(
-            <svg>
+            <svg role="img" aria-label="Test SVG">
                 <StationNumber lineNum="GF" stnNum="11" strokeColour="red" useSameScale />
             </svg>
         );
@@ -35,10 +49,10 @@ describe('GZMTR - StationNumber', () => {
     });
 
     it('#7 Can apply different scale to line and stn numbers if station number has length greater than 2', async () => {
-        mockGetBBox.mockReturnValueOnce({ width: 20 }); // mock line num bbox
-        mockGetBBox.mockReturnValueOnce({ width: 35 }); // mock stn num bbox
+        mockGetBBox.mockReturnValueOnce(new DOMRect(0, 0, 20, 0)); // mock line num bbox
+        mockGetBBox.mockReturnValueOnce(new DOMRect(0, 0, 35, 0)); // mock stn num bbox
         render(
-            <svg>
+            <svg role="img" aria-label="Test SVG">
                 <StationNumber lineNum="GF" stnNum="11-23" strokeColour="red" useSameScale />
             </svg>
         );
@@ -51,10 +65,10 @@ describe('GZMTR - StationNumber', () => {
     });
 
     it('Can apply different scales as expected', async () => {
-        mockGetBBox.mockReturnValueOnce({ width: 10 }); // mock line num bbox
-        mockGetBBox.mockReturnValueOnce({ width: 20 }); // mock stn num bbox
+        mockGetBBox.mockReturnValueOnce(new DOMRect(0, 0, 10, 0)); // mock line num bbox
+        mockGetBBox.mockReturnValueOnce(new DOMRect(0, 0, 20, 0)); // mock stn num bbox
         render(
-            <svg>
+            <svg role="img" aria-label="Test SVG">
                 <StationNumber lineNum="7" stnNum="01-6" strokeColour="red" />
             </svg>
         );
@@ -67,25 +81,13 @@ describe('GZMTR - StationNumber', () => {
     });
 
     it('Can force update station number sizing', async () => {
-        mockGetBBox.mockReturnValue({ width: 10 });
-
-        const TestComponent = () => {
-            const { update } = useContext(SvgAssetsContext);
-            return (
-                <div>
-                    <button onClick={update}>Update</button>
-                    <svg>
-                        <StationNumber lineNum="7" stnNum="01-6" strokeColour="red" />
-                    </svg>
-                </div>
-            );
-        };
+        mockGetBBox.mockReturnValue(new DOMRect(0, 0, 10, 0));
 
         render(<TestComponent />, { wrapper: SvgAssetsContextProvider });
-        expect(mockGetBBox).toBeCalledTimes(2);
+        expect(mockGetBBox).toHaveBeenCalledTimes(2);
 
         // force update
         fireEvent.click(screen.getByRole('button'));
-        expect(mockGetBBox).toBeCalledTimes(4);
+        expect(mockGetBBox).toHaveBeenCalledTimes(4);
     });
 });

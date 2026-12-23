@@ -1,8 +1,16 @@
-import { SVGProps } from 'react';
+import type { SVGProps } from 'react';
 
 export default function AirportIcon(props: SVGProps<SVGSVGElement>) {
     return (
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15.5 15.3" width={50} height={50} {...props}>
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 15.5 15.3"
+            width={50}
+            height={50}
+            role="img"
+            aria-label="Airport"
+            {...props}
+        >
             <g>
                 <path
                     fill="#FFFFFF"

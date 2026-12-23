@@ -1,4 +1,4 @@
-import { SVGProps } from 'react';
+import type { SVGProps } from 'react';
 import { DEFAULT_BOX_WIDTH } from './utils';
 
 interface InterchangeBoxProps extends SVGProps<SVGRectElement> {

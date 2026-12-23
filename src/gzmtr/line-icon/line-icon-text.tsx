@@ -1,9 +1,9 @@
-import { forwardRef, useEffect, useRef, useState } from 'react';
-import { LineIconProps } from './line-icon';
-import InterchangeBox from './interchange-box';
 import { MonoColour } from '@railmapgen/rmg-palette-resources';
-import { MAX_TEXT_WIDTH } from './utils';
 import clsx from 'clsx';
+import { forwardRef, useEffect, useRef, useState } from 'react';
+import InterchangeBox from './interchange-box';
+import type { LineIconProps } from './line-icon';
+import { MAX_TEXT_WIDTH } from './utils';
 
 export default forwardRef<SVGGElement, LineIconProps>(function LineIconText(props, ref) {
     const {

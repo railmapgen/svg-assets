@@ -1,4 +1,4 @@
-import { SVGProps } from 'react';
+import type { SVGProps } from 'react';
 import { NAVY } from '../constants';
 
 export default function AirportIcon(props: SVGProps<SVGSVGElement>) {
@@ -9,6 +9,8 @@ export default function AirportIcon(props: SVGProps<SVGSVGElement>) {
             width={50}
             height={50}
             fill={NAVY}
+            role="img"
+            aria-label="Airport"
             {...props}
         >
             <path d="M-29.35 0h58.7v58.7h-58.7z" />

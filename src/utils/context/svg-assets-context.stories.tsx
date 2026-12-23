@@ -1,8 +1,35 @@
-import SvgAssetsContextProvider from './svg-assets-context-provider';
-import { StationNumber } from '../../gzmtr';
-import { StoryObj } from '@storybook/react-vite';
+import type { StoryObj } from '@storybook/react-vite';
+import type { KeyboardEvent, ReactNode } from 'react';
 import { useContext, useState } from 'react';
+import { StationNumber } from '../../gzmtr';
 import { SvgAssetsContext } from '../index';
+import SvgAssetsContextProvider from './svg-assets-context-provider';
+
+const handleControlKeyDown = (event: KeyboardEvent<SVGTextElement>, action: () => void) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        action();
+    }
+};
+
+type SvgTextButtonProps = {
+    children: ReactNode;
+    onActivate: () => void;
+    x?: number;
+};
+
+const SvgTextButton = ({ children, onActivate, x }: SvgTextButtonProps) => (
+    // biome-ignore lint/a11y/useSemanticElements: SVG-only story control; a native button would require foreignObject.
+    <text
+        x={x}
+        role="button"
+        tabIndex={0}
+        onClick={onActivate}
+        onKeyDown={event => handleControlKeyDown(event, onActivate)}
+    >
+        {children}
+    </text>
+);
 
 const Demo = () => {
     const { update } = useContext(SvgAssetsContext);
@@ -30,16 +57,16 @@ const Demo = () => {
 
             <g fontSize={10} transform="translate(-80,80)">
                 <rect y={-10} height={15} width={150} fill="white" />
-                <text onClick={() => setTextClassName('rmg-name__en')}>Sans-serif</text>
-                <text x={50} onClick={() => setTextClassName('rmg-name__serif')}>
+                <SvgTextButton onActivate={() => setTextClassName('rmg-name__en')}>Sans-serif</SvgTextButton>
+                <SvgTextButton x={50} onActivate={() => setTextClassName('rmg-name__serif')}>
                     Serif
-                </text>
-                <text x={80} onClick={() => setTextClassName('rmg-name__mono')}>
+                </SvgTextButton>
+                <SvgTextButton x={80} onActivate={() => setTextClassName('rmg-name__mono')}>
                     Mono
-                </text>
-                <text x={115} onClick={update}>
+                </SvgTextButton>
+                <SvgTextButton x={115} onActivate={update}>
                     Update size
-                </text>
+                </SvgTextButton>
             </g>
         </g>
     );

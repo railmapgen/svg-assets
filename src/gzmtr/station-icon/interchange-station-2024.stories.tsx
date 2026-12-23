@@ -1,13 +1,13 @@
 import InterchangeStation2024Component, {
-    Coordinates,
-    InterchangeStation2024Handle,
-    InterchangeStation2024Props,
+    type Coordinates,
+    type InterchangeStation2024Handle,
+    type InterchangeStation2024Props,
 } from './interchange-station-2024';
 import '../../index.css';
-import { StoryObj } from '@storybook/react-vite';
+import type { StoryObj } from '@storybook/react-vite';
 import { useContext, useEffect, useRef, useState } from 'react';
-import SvgAssetsContextProvider from '../../utils/context/svg-assets-context-provider';
 import SvgAssetsContext from '../../utils/context/svg-assets-context';
+import SvgAssetsContextProvider from '../../utils/context/svg-assets-context-provider';
 import { stationOptions } from './station-options';
 
 const Demo = (props: InterchangeStation2024Props) => {
@@ -25,8 +25,12 @@ const Demo = (props: InterchangeStation2024Props) => {
     }, [ref.current, props.stations, props.columns, props.topHeavy, props.osiPosition]);
 
     useEffect(() => {
-        (window as any).update = update;
-        (window as any).ref = ref.current;
+        const debugWindow = window as Window & {
+            update?: typeof update;
+            ref?: InterchangeStation2024Handle | null;
+        };
+        debugWindow.update = update;
+        debugWindow.ref = ref.current;
     }, [update, ref.current]);
 
     return (
@@ -35,8 +39,9 @@ const Demo = (props: InterchangeStation2024Props) => {
             <g transform="translate(40,40)">
                 <rect height={60} width={60} fill="white" />
                 <text fontSize={10}>
-                    {coordinates.map((coord, i) => (
-                        <tspan x={0} dy={10} key={i}>
+                    {coordinates.map((coord, index) => (
+                        // biome-ignore lint/suspicious/noArrayIndexKey: These stateless debug labels are identified by their list positions.
+                        <tspan x={0} dy={10} key={index}>
                             ({coord.join(', ')})
                         </tspan>
                     ))}

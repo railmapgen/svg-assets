@@ -1,6 +1,6 @@
-import StationIcon from './station-icon';
-import GenericStationNumber, { GenericStationNumberProps } from './generic-station-number';
 import { forwardRef } from 'react';
+import GenericStationNumber, { type GenericStationNumberProps } from './generic-station-number';
+import StationIcon from './station-icon';
 
 type StationNumberProps = Omit<GenericStationNumberProps, 'Icon'>;
 

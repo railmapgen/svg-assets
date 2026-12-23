@@ -3,30 +3,30 @@ import AirportIcon from './icons/airport-icon';
 import IntercityIcon from './icons/intercity-icon';
 import RailwayIcon from './icons/railway-icon';
 import LineIcon from './line-icon/line-icon';
-import InterchangeStation2024, {
-    type Coordinates,
-    type InterchangeStation2024Handle,
-} from './station-icon/interchange-station-2024';
-import StationNumber from './station-icon/station-number';
 import MidpointStation from './midpoint/midpoint-station';
 import ConnectingStation2026, {
     type ConnectingStation2026Handle,
     type ConnectingStation2026Props,
 } from './station-icon/connecting-station-2026';
-
-export {
-    LineIcon,
-    StationNumber,
-    InterchangeStation2024,
-    ConnectingStation2026,
+import InterchangeStation2024, {
     type Coordinates,
     type InterchangeStation2024Handle,
+} from './station-icon/interchange-station-2024';
+import StationNumber from './station-icon/station-number';
+
+export {
+    AirportIcon,
+    ConnectingStation2026,
     type ConnectingStation2026Handle,
     type ConnectingStation2026Props,
-    MidpointStation,
-    AirportIcon,
-    IntercityIcon,
-    RailwayIcon,
+    type Coordinates,
     ICON_FULL_HEIGHT,
     ICON_FULL_WIDTH,
+    InterchangeStation2024,
+    type InterchangeStation2024Handle,
+    IntercityIcon,
+    LineIcon,
+    MidpointStation,
+    RailwayIcon,
+    StationNumber,
 };

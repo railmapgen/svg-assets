@@ -1,9 +1,9 @@
-import { forwardRef, useEffect, useRef, useState } from 'react';
-import { LineIconProps } from './line-icon';
-import InterchangeBox from './interchange-box';
 import { MonoColour } from '@railmapgen/rmg-palette-resources';
-import { getLeadingDigits, MAX_TEXT_WIDTH } from './utils';
 import clsx from 'clsx';
+import { forwardRef, useEffect, useRef, useState } from 'react';
+import InterchangeBox from './interchange-box';
+import type { LineIconProps } from './line-icon';
+import { getLeadingDigits, MAX_TEXT_WIDTH } from './utils';
 
 export default forwardRef<SVGGElement, LineIconProps>(function LineIconNumber(props, ref) {
     const {
@@ -64,7 +64,6 @@ export default forwardRef<SVGGElement, LineIconProps>(function LineIconNumber(pr
                 transform={`translate(${transforms.nameZh.x},${transforms.nameZh.y})scale(${nameZhScale})`}
             >
                 <text
-                    ref={nameZhEl}
                     fontSize={16}
                     textAnchor="end"
                     y={0.7}

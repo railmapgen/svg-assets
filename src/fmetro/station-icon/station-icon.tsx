@@ -1,4 +1,4 @@
-import { memo, SVGProps } from 'react';
+import { memo, type SVGProps } from 'react';
 import { ICON_HEIGHT, ICON_STROKE_WIDTH, ICON_STROKE_WIDTH_BOLDER } from '../../gzmtr/constants';
 
 /**

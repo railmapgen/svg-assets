@@ -1,4 +1,4 @@
-import { SVGProps } from 'react';
+import type { SVGProps } from 'react';
 import { NAVY } from '../constants';
 
 export default function Np360Icon(props: SVGProps<SVGSVGElement>) {
@@ -9,6 +9,8 @@ export default function Np360Icon(props: SVGProps<SVGSVGElement>) {
             width={50}
             height={50}
             fill={NAVY}
+            role="img"
+            aria-label="Ngong Ping 360"
             {...props}
         >
             <path d="M270.1 270.4h58.7v58.7h-58.7z" />

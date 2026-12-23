@@ -1,11 +1,11 @@
-import { ICON_FULL_HEIGHT, ICON_FULL_WIDTH, ICON_STROKE_WIDTH, Position } from '../constants';
-import FMetroStationIcon from '../../fmetro/station-icon/station-icon';
-import StationIcon from './station-icon';
-import FMetroStationNumber from '../../fmetro/station-icon/station-number';
-import StationNumber from './station-number';
 import { forwardRef, type ReactNode, type SVGProps, useEffect, useImperativeHandle, useMemo, useRef } from 'react';
+import FMetroStationIcon from '../../fmetro/station-icon/station-icon';
+import FMetroStationNumber from '../../fmetro/station-icon/station-number';
+import { ICON_FULL_HEIGHT, ICON_FULL_WIDTH, ICON_STROKE_WIDTH, type Position } from '../constants';
+import type { GenericStationNumberProps } from './generic-station-number';
 import OSILink from './osi-link';
-import { GenericStationNumberProps } from './generic-station-number';
+import StationIcon from './station-icon';
+import StationNumber from './station-number';
 
 export type Coordinates = [number, number];
 
@@ -23,7 +23,7 @@ export const getTranslates = (size: number, columns: number, topHeavy?: boolean)
     }
 
     // columns cannot greater than size
-    const actualColumns = columns > size ? size : columns;
+    const actualColumns = Math.min(columns, size);
 
     const xMultiplier = ICON_FULL_WIDTH;
     const yMultiplier = ICON_FULL_HEIGHT;
@@ -121,7 +121,9 @@ export const getInteriorGaps = (size: number, columns: number, topHeavy?: boolea
         findGaps(lower.xs, upper.xs);
         Array.from(rowGapXs)
             .sort((a, b) => a - b)
-            .forEach(x => gaps.push([x, (upper.y + lower.y) / 2]));
+            .forEach(x => {
+                gaps.push([x, (upper.y + lower.y) / 2]);
+            });
     }
 
     return gaps;
@@ -188,7 +190,10 @@ const useInterchangeStation2024Layers = ({
                 const IconComponent = getIconComponent(style);
                 return (
                     <IconComponent
-                        key={i}
+                        key={
+                            // biome-ignore lint/suspicious/noArrayIndexKey: Station order defines fixed layout slots.
+                            i
+                        }
                         stroke="#aaa"
                         filled
                         strokeWidth={BORDER_WIDTH}
@@ -212,7 +217,10 @@ const useInterchangeStation2024Layers = ({
                 const IconComponent = getIconComponent(style);
                 return (
                     <IconComponent
-                        key={i}
+                        key={
+                            // biome-ignore lint/suspicious/noArrayIndexKey: Station order defines fixed layout slots.
+                            i
+                        }
                         stroke="white"
                         filled
                         strokeWidth={WHITE_BORDER_WIDTH}
@@ -237,7 +245,10 @@ const useInterchangeStation2024Layers = ({
                 const StationNumberComponent = style === 'fmetro' ? FMetroStationNumber : StationNumber;
                 return (
                     <StationNumberComponent
-                        key={i}
+                        key={
+                            // biome-ignore lint/suspicious/noArrayIndexKey: Station order defines fixed layout and ref slots.
+                            i
+                        }
                         ref={el => {
                             stationNumberRefs.current[i] = el;
                         }}

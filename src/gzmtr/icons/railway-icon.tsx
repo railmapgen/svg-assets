@@ -1,4 +1,4 @@
-import { SVGProps } from 'react';
+import type { SVGProps } from 'react';
 
 const style1: SVGProps<SVGLineElement> = {
     fill: 'none',
@@ -8,7 +8,15 @@ const style1: SVGProps<SVGLineElement> = {
 
 export default function RailwayIcon(props: SVGProps<SVGSVGElement>) {
     return (
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15.5 15.3" width={50} height={50} {...props}>
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 15.5 15.3"
+            width={50}
+            height={50}
+            role="img"
+            aria-label="Railway"
+            {...props}
+        >
             <g>
                 <path
                     fill="#FFFFFF"

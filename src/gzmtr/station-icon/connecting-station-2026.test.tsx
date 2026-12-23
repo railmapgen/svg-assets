@@ -1,5 +1,5 @@
-import { createRef } from 'react';
 import { render } from '@testing-library/react';
+import { createRef } from 'react';
 import SvgAssetsContextProvider from '../../utils/context/svg-assets-context-provider';
 import { ICON_FULL_HEIGHT, ICON_FULL_WIDTH, ICON_HEIGHT, ICON_STROKE_WIDTH } from '../constants';
 import ConnectingStation2026, {
@@ -45,7 +45,7 @@ describe('ConnectingStation2026', () => {
         ];
         const connection: ConnectingStation2026Props['connection'] = [horizontalPosition, secondSetPosition];
         const { container } = render(
-            <svg>
+            <svg role="img" aria-label="Test SVG">
                 <SvgAssetsContextProvider>
                     <ConnectingStation2026 stations={stations} connection={connection} />
                 </SvgAssetsContextProvider>
@@ -84,7 +84,7 @@ describe('ConnectingStation2026', () => {
             [{ strokeColour: '#00A0E9', lineNum: '2', stnNum: '02' }],
         ];
         const { container } = render(
-            <svg>
+            <svg role="img" aria-label="Test SVG">
                 <SvgAssetsContextProvider>
                     <ConnectingStation2026 stations={stations} connection={['right', 'below']} />
                 </SvgAssetsContextProvider>
@@ -104,7 +104,7 @@ describe('ConnectingStation2026', () => {
             [station, station, station],
         ];
         const { container } = render(
-            <svg>
+            <svg role="img" aria-label="Test SVG">
                 <SvgAssetsContextProvider>
                     <ConnectingStation2026 stations={stations} connection={['right', 'below']} />
                 </SvgAssetsContextProvider>
@@ -138,7 +138,7 @@ describe('ConnectingStation2026', () => {
         ];
         const distance = 24;
         const { container } = render(
-            <svg>
+            <svg role="img" aria-label="Test SVG">
                 <SvgAssetsContextProvider>
                     <ConnectingStation2026 stations={stations} connection={['right', 'below']} distance={distance} />
                 </SvgAssetsContextProvider>
@@ -165,7 +165,7 @@ describe('ConnectingStation2026', () => {
         const unanchoredRef = createRef<ConnectingStation2026Handle>();
         const anchoredRef = createRef<ConnectingStation2026Handle>();
         const { container, rerender } = render(
-            <svg>
+            <svg role="img" aria-label="Test SVG">
                 <SvgAssetsContextProvider>
                     <ConnectingStation2026
                         ref={unanchoredRef}
@@ -179,7 +179,7 @@ describe('ConnectingStation2026', () => {
         const unanchoredCoordinates = unanchoredRef.current?.getCoordinates();
 
         rerender(
-            <svg>
+            <svg role="img" aria-label="Test SVG">
                 <SvgAssetsContextProvider>
                     <ConnectingStation2026
                         ref={anchoredRef}
@@ -219,7 +219,7 @@ describe('ConnectingStation2026', () => {
             [{ strokeColour: '#00A0E9', lineNum: '2', stnNum: '02' }],
         ];
         const { container } = render(
-            <svg>
+            <svg role="img" aria-label="Test SVG">
                 <SvgAssetsContextProvider>
                     <ConnectingStation2026 stations={stations} connection={['left', 'above']} />
                 </SvgAssetsContextProvider>

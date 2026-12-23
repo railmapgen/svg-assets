@@ -1,14 +1,14 @@
-import { StoryObj } from '@storybook/react-vite';
+import type { StoryObj } from '@storybook/react-vite';
 import '../../index.css';
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
-import SvgAssetsContextProvider from '../../utils/context/svg-assets-context-provider';
 import SvgAssetsContext from '../../utils/context/svg-assets-context';
-import { stationOptions } from './station-options';
-import ConnectingStation2026Component, {
-    ConnectingStation2026Handle,
-    ConnectingStation2026Props,
-} from './connecting-station-2026';
+import SvgAssetsContextProvider from '../../utils/context/svg-assets-context-provider';
 import { ICON_FULL_HEIGHT } from '../constants';
+import ConnectingStation2026Component, {
+    type ConnectingStation2026Handle,
+    type ConnectingStation2026Props,
+} from './connecting-station-2026';
+import { stationOptions } from './station-options';
 
 const DEFAULT_DISTANCE = 1.3 * ICON_FULL_HEIGHT;
 
@@ -46,8 +46,12 @@ const Demo = ({
     const columns = useMemo<[number, number]>(() => [firstColumns, secondColumns], [firstColumns, secondColumns]);
 
     useEffect(() => {
-        (window as any).update = update;
-        (window as any).ref = ref.current;
+        const debugWindow = window as Window & {
+            update?: typeof update;
+            ref?: ConnectingStation2026Handle | null;
+        };
+        debugWindow.update = update;
+        debugWindow.ref = ref.current;
     }, [update]);
 
     useEffect(() => {
@@ -83,16 +87,24 @@ const Demo = ({
     return (
         <>
             <ConnectingStation2026Component {...props} ref={ref} stations={stations} columns={columns} />
-            {boundingBoxes?.map((box, index) => (
-                <rect
-                    key={index}
-                    x={box.x}
-                    y={box.y}
-                    width={box.width}
-                    height={box.height}
-                    className="shining-border"
-                />
-            ))}
+            {boundingBoxes && (
+                <>
+                    <rect
+                        x={boundingBoxes[0].x}
+                        y={boundingBoxes[0].y}
+                        width={boundingBoxes[0].width}
+                        height={boundingBoxes[0].height}
+                        className="shining-border"
+                    />
+                    <rect
+                        x={boundingBoxes[1].x}
+                        y={boundingBoxes[1].y}
+                        width={boundingBoxes[1].width}
+                        height={boundingBoxes[1].height}
+                        className="shining-border"
+                    />
+                </>
+            )}
         </>
     );
 };

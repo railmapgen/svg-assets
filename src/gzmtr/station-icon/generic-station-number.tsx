@@ -1,6 +1,6 @@
-import { ExoticComponent, forwardRef, SVGProps, useContext, useEffect, useRef, useState } from 'react';
-import SvgAssetsContext from '../../utils/context/svg-assets-context';
 import clsx from 'clsx';
+import { type ExoticComponent, forwardRef, type SVGProps, useContext, useEffect, useRef, useState } from 'react';
+import SvgAssetsContext from '../../utils/context/svg-assets-context';
 
 export const TEXT_MAX_WIDTH = 17;
 const FONTS = ['Arial'];
@@ -65,7 +65,7 @@ export default forwardRef<SVGGElement, GenericStationNumberProps>(function Gener
         const abortController = new AbortController();
         updateBBox();
         document.fonts
-            .load('12px ' + FONTS.join(', '), (lineNum ?? '') + (stnNum ?? ''))
+            .load(`12px ${FONTS.join(', ')}`, (lineNum ?? '') + (stnNum ?? ''))
             .then()
             .finally(() => {
                 setTimeout(() => {
