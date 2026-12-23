@@ -1,3 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import"./src-jdkdOmlb.js";import{n as t,t as n}from"./railway-icon-CsnLZOwR.js";var r,i,a;function o(){return(o=e((()=>{t(),r={title:`GZMTR/Railway Icon`,component:n},i={args:{}},a=[`RailwayIcon`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
-  args: {}
-}`,...i.parameters?.docs?.source}}}})))()}o();export{i as RailwayIcon,a as __namedExportsOrder,r as default};

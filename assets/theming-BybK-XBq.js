@@ -1,1 +1,0 @@
-import"./react-D_lY8FQD.js";import{Et as e,Ft as t}from"./DocsRenderer-JROSPFPF-BajIYm_Y.js";e();export{t as color};
