@@ -22,7 +22,7 @@ const Demo = (props: InterchangeStation2024Props) => {
             setCoordinates(ref.current.getCoordinates());
             setBorderBox(ref.current.getCorrectedBBox());
         }
-    }, [ref.current, props.stations, props.columns, props.topHeavy, props.osiPosition]);
+    }, [ref.current, props.stations, props.columns, props.topHeavy, props.anchorAt, props.osiPosition]);
 
     useEffect(() => {
         const debugWindow = window as Window & {

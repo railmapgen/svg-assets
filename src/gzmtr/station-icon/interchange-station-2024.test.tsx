@@ -232,6 +232,31 @@ describe('InterchangeStation2024', () => {
             expect(ref.current?.getTranslate()).toEqual([0, 0]);
             expect(ref.current?.target?.querySelectorAll('path').length).toBeGreaterThan(0);
         });
+
+        it('includes the anchor translation in the corrected bounding box', () => {
+            mockGetBBox.mockReturnValue(new DOMRect(0, 0, ICON_FULL_WIDTH, ICON_FULL_HEIGHT));
+
+            const ref = createRef<InterchangeStation2024Handle>();
+            const stations = [{ strokeColour: '#008C95' }, { strokeColour: '#ffb00a' }];
+            const { rerender } = render(
+                <svg role="img" aria-label="Test SVG">
+                    <InterchangeStation2024 ref={ref} stations={stations} columns={2} anchorAt={0} />
+                </svg>
+            );
+            const firstBox = ref.current?.getCorrectedBBox();
+
+            rerender(
+                <svg role="img" aria-label="Test SVG">
+                    <InterchangeStation2024 ref={ref} stations={stations} columns={2} anchorAt={1} />
+                </svg>
+            );
+            const secondBox = ref.current?.getCorrectedBBox();
+
+            expect(firstBox).toBeDefined();
+            expect(secondBox).toBeDefined();
+            expect(secondBox?.x).toBeCloseTo((firstBox?.x ?? 0) - ICON_FULL_WIDTH);
+            expect(secondBox?.y).toBe(firstBox?.y);
+        });
     });
 
     it('fills only the three interior holes in a four-by-two layout', () => {

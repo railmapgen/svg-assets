@@ -296,20 +296,25 @@ export default forwardRef<InterchangeStation2024Handle, InterchangeStation2024Pr
             getCoordinates: () => translates,
             getCorrectedBBox: () => {
                 const bBox = gEl.current?.getBBox() ?? ({ x: 0, y: 0, width: 0, height: 0 } as SVGRect);
-                bBox.y -= BORDER_WIDTH / 2;
-                bBox.height += BORDER_WIDTH;
+                let x = bBox.x + groupX;
+                let width = bBox.width;
                 if (showOSILink) {
                     if (osiPosition === 'left') {
-                        bBox.x -= EFFECTIVE_BORDER_WIDTH / 2;
+                        x -= EFFECTIVE_BORDER_WIDTH / 2;
                     } else {
-                        bBox.x -= BORDER_WIDTH / 2;
+                        x -= BORDER_WIDTH / 2;
                     }
-                    bBox.width += EFFECTIVE_BORDER_WIDTH / 2 + BORDER_WIDTH / 2;
+                    width += EFFECTIVE_BORDER_WIDTH / 2 + BORDER_WIDTH / 2;
                 } else {
-                    bBox.x -= BORDER_WIDTH / 2;
-                    bBox.width += BORDER_WIDTH;
+                    x -= BORDER_WIDTH / 2;
+                    width += BORDER_WIDTH;
                 }
-                return bBox;
+                return {
+                    x,
+                    y: bBox.y - BORDER_WIDTH / 2 + groupY,
+                    width,
+                    height: bBox.height + BORDER_WIDTH,
+                } as SVGRect;
             },
             getTranslate: () => [groupX, groupY],
         }),
