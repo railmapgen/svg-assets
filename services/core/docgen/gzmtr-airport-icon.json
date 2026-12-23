@@ -1,0 +1,30 @@
+{
+  "components": {
+    "gzmtr-airport-icon": {
+      "id": "gzmtr-airport-icon",
+      "path": "./src/gzmtr/icons/airport-icon.stories.tsx",
+      "name": "AirportIconComponent",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AirportIconComponent",
+        "exportName": "default",
+        "filePath": "src/gzmtr/icons/airport-icon.tsx",
+        "props": {},
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "SVGAttributes",
+              "DOMAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 488
+          }
+        ]
+      },
+      "argTypes": {}
+    }
+  }
+}

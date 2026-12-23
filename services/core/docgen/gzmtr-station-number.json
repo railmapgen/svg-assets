@@ -1,0 +1,372 @@
+{
+  "components": {
+    "gzmtr-station-number": {
+      "id": "gzmtr-station-number",
+      "path": "./src/gzmtr/station-icon/station-number.stories.tsx",
+      "name": "StationNumberComponent",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ForwardRefExoticComponent",
+        "exportName": "default",
+        "filePath": "src/gzmtr/station-icon/station-number.tsx",
+        "props": {
+          "lineNum": {
+            "name": "lineNum",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "GenericStationNumberProps",
+              "fileName": "src/gzmtr/station-icon/generic-station-number.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GenericStationNumberProps",
+                "fileName": "src/gzmtr/station-icon/generic-station-number.tsx"
+              }
+            ]
+          },
+          "stnNum": {
+            "name": "stnNum",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "GenericStationNumberProps",
+              "fileName": "src/gzmtr/station-icon/generic-station-number.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GenericStationNumberProps",
+                "fileName": "src/gzmtr/station-icon/generic-station-number.tsx"
+              }
+            ]
+          },
+          "strokeColour": {
+            "name": "strokeColour",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "GenericStationNumberProps",
+              "fileName": "src/gzmtr/station-icon/generic-station-number.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GenericStationNumberProps",
+                "fileName": "src/gzmtr/station-icon/generic-station-number.tsx"
+              }
+            ]
+          },
+          "passed": {
+            "name": "passed",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "GenericStationNumberProps",
+              "fileName": "src/gzmtr/station-icon/generic-station-number.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GenericStationNumberProps",
+                "fileName": "src/gzmtr/station-icon/generic-station-number.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\" | \"lg\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "GenericStationNumberProps",
+              "fileName": "src/gzmtr/station-icon/generic-station-number.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GenericStationNumberProps",
+                "fileName": "src/gzmtr/station-icon/generic-station-number.tsx"
+              }
+            ]
+          },
+          "classNames": {
+            "name": "classNames",
+            "required": false,
+            "type": {
+              "name": "Partial<Record<StationNumberSelector, string | undefined>>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "GenericStationNumberProps",
+              "fileName": "src/gzmtr/station-icon/generic-station-number.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GenericStationNumberProps",
+                "fileName": "src/gzmtr/station-icon/generic-station-number.tsx"
+              }
+            ]
+          },
+          "textProps": {
+            "name": "textProps",
+            "required": false,
+            "type": {
+              "name": "Omit<SVGProps<SVGTextElement>, \"className\">"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "GenericStationNumberProps",
+              "fileName": "src/gzmtr/station-icon/generic-station-number.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GenericStationNumberProps",
+                "fileName": "src/gzmtr/station-icon/generic-station-number.tsx"
+              }
+            ]
+          },
+          "bolderBorder": {
+            "name": "bolderBorder",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "GenericStationNumberProps",
+              "fileName": "src/gzmtr/station-icon/generic-station-number.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GenericStationNumberProps",
+                "fileName": "src/gzmtr/station-icon/generic-station-number.tsx"
+              }
+            ]
+          },
+          "alwaysShowColouredBorder": {
+            "name": "alwaysShowColouredBorder",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "GenericStationNumberProps",
+              "fileName": "src/gzmtr/station-icon/generic-station-number.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GenericStationNumberProps",
+                "fileName": "src/gzmtr/station-icon/generic-station-number.tsx"
+              }
+            ]
+          },
+          "useSameScale": {
+            "name": "useSameScale",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "GenericStationNumberProps",
+              "fileName": "src/gzmtr/station-icon/generic-station-number.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GenericStationNumberProps",
+                "fileName": "src/gzmtr/station-icon/generic-station-number.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "SVGAttributes",
+              "DOMAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 488
+          }
+        ]
+      },
+      "argTypes": {
+        "lineNum": {
+          "name": "lineNum",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "stnNum": {
+          "name": "stnNum",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "strokeColour": {
+          "name": "strokeColour",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "passed": {
+          "name": "passed",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\" | \"lg\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\""
+            }
+          }
+        },
+        "classNames": {
+          "name": "classNames",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<Record<StationNumberSelector, string | undefined>>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<Record<StationNumberSelector, string | undefined>>"
+            }
+          }
+        },
+        "textProps": {
+          "name": "textProps",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Omit<SVGProps<SVGTextElement>, \"className\">"
+          },
+          "table": {
+            "type": {
+              "summary": "Omit<SVGProps<SVGTextElement>, \"className\">"
+            }
+          }
+        },
+        "bolderBorder": {
+          "name": "bolderBorder",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "alwaysShowColouredBorder": {
+          "name": "alwaysShowColouredBorder",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "useSameScale": {
+          "name": "useSameScale",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

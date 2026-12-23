@@ -1,0 +1,38 @@
+{
+  "components": {
+    "mtr-disney-icon": {
+      "id": "mtr-disney-icon",
+      "name": "DisneyIconComponent",
+      "path": "./src/mtr/icons/disney-icon.stories.tsx",
+      "import": "import { DisneyIconComponent } from '@railmapgen/svg-assets';",
+      "stories": {
+        "mtr-disney-icon--disney-icon": {
+          "id": "mtr-disney-icon--disney-icon",
+          "name": "Disney Icon",
+          "snippet": "const DisneyIcon = () => <DisneyIconComponent fill=\"var(--rmg-black)\" />;",
+          "template": [
+            "const DisneyIcon = () => <DisneyIconComponent",
+            {
+              "kind": "attr",
+              "arg": "fill",
+              "text": " fill=\"var(--rmg-black)\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "fill"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

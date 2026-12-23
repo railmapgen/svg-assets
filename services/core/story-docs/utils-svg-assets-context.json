@@ -1,0 +1,30 @@
+{
+  "components": {
+    "utils-svg-assets-context": {
+      "id": "utils-svg-assets-context",
+      "name": "WrappedDemo",
+      "path": "./src/utils/context/svg-assets-context.stories.tsx",
+      "import": "import { StationNumber, SvgAssetsContextProvider } from '@railmapgen/svg-assets';",
+      "stories": {
+        "utils-svg-assets-context--svg-asset-context-demo": {
+          "id": "utils-svg-assets-context--svg-asset-context-demo",
+          "name": "SVG Asset Context Demo",
+          "snippet": "const SVGAssetContextDemo = () => <WrappedDemo />;",
+          "template": [
+            "const SVGAssetContextDemo = () => <WrappedDemo",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

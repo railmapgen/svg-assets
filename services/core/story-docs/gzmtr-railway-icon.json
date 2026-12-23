@@ -1,0 +1,30 @@
+{
+  "components": {
+    "gzmtr-railway-icon": {
+      "id": "gzmtr-railway-icon",
+      "name": "RailwayIconComponent",
+      "path": "./src/gzmtr/icons/railway-icon.stories.tsx",
+      "import": "import { RailwayIconComponent } from '@railmapgen/svg-assets';",
+      "stories": {
+        "gzmtr-railway-icon--railway-icon": {
+          "id": "gzmtr-railway-icon--railway-icon",
+          "name": "Railway Icon",
+          "snippet": "const RailwayIcon = () => <RailwayIconComponent />;",
+          "template": [
+            "const RailwayIcon = () => <RailwayIconComponent",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

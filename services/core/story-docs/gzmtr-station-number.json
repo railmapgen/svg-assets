@@ -1,0 +1,74 @@
+{
+  "components": {
+    "gzmtr-station-number": {
+      "id": "gzmtr-station-number",
+      "name": "StationNumberComponent",
+      "path": "./src/gzmtr/station-icon/station-number.stories.tsx",
+      "import": "import { StationNumberComponent } from '@railmapgen/svg-assets';",
+      "stories": {
+        "gzmtr-station-number--station-number": {
+          "id": "gzmtr-station-number--station-number",
+          "name": "Station Number",
+          "snippet": "const StationNumber = () => (\n  <StationNumberComponent\n    lineNum=\"2\"\n    stnNum=\"01\"\n    strokeColour=\"#00629B\"\n    size=\"md\"\n    classNames={CLASSNAMES_OPTIONS.typical}\n    textProps={TEXT_PROPS_OPTIONS.empty}\n  />\n);",
+          "template": [
+            "const StationNumber = () => (\n  <StationNumberComponent",
+            {
+              "kind": "attr",
+              "arg": "lineNum",
+              "text": "\n    lineNum=\"2\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stnNum",
+              "text": "\n    stnNum=\"01\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "strokeColour",
+              "text": "\n    strokeColour=\"#00629B\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "classNames",
+              "text": "\n    classNames={CLASSNAMES_OPTIONS.typical}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "textProps",
+              "text": "\n    textProps={TEXT_PROPS_OPTIONS.empty}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lineNum",
+                "stnNum",
+                "strokeColour",
+                "size",
+                "classNames",
+                "textProps"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `CLASSNAMES_OPTIONS`, `TEXT_PROPS_OPTIONS` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

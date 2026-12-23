@@ -1,0 +1,110 @@
+{
+  "components": {
+    "gzmtr-midpoint-station": {
+      "id": "gzmtr-midpoint-station",
+      "path": "./src/gzmtr/midpoint/midpoint-station.stories.tsx",
+      "name": "MidpointStationComponent",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ForwardRefExoticComponent",
+        "exportName": "default",
+        "filePath": "src/gzmtr/midpoint/midpoint-station.tsx",
+        "props": {
+          "clockwise": {
+            "name": "clockwise",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MidpointStationProps",
+              "fileName": "src/gzmtr/midpoint/midpoint-station.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/gzmtr/midpoint/midpoint-station.tsx"
+              }
+            ]
+          },
+          "anchorAt": {
+            "name": "anchorAt",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"text\" | \"circle\"",
+              "value": [
+                {
+                  "value": "\"text\""
+                },
+                {
+                  "value": "\"circle\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MidpointStationProps",
+              "fileName": "src/gzmtr/midpoint/midpoint-station.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/gzmtr/midpoint/midpoint-station.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "SVGAttributes",
+              "DOMAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 488
+          }
+        ]
+      },
+      "argTypes": {
+        "clockwise": {
+          "name": "clockwise",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "anchorAt": {
+          "name": "anchorAt",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"text\" | \"circle\"",
+            "name": "enum",
+            "value": [
+              "text",
+              "circle"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"text\" | \"circle\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

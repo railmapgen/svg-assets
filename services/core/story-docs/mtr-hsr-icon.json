@@ -1,0 +1,38 @@
+{
+  "components": {
+    "mtr-hsr-icon": {
+      "id": "mtr-hsr-icon",
+      "name": "HsrIconComponent",
+      "path": "./src/mtr/icons/hsr-icon.stories.tsx",
+      "import": "import { HsrIconComponent } from '@railmapgen/svg-assets';",
+      "stories": {
+        "mtr-hsr-icon--hsr-icon": {
+          "id": "mtr-hsr-icon--hsr-icon",
+          "name": "HSR Icon",
+          "snippet": "const HSRIcon = () => <HsrIconComponent fill=\"var(--rmg-black)\" />;",
+          "template": [
+            "const HSRIcon = () => <HsrIconComponent",
+            {
+              "kind": "attr",
+              "arg": "fill",
+              "text": " fill=\"var(--rmg-black)\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "fill"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

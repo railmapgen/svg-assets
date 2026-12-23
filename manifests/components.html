@@ -1,0 +1,2878 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Components Manifest</title>
+  <style>
+      :root {
+          --bg: #0b0c10;
+          --panel: #121318;
+          --muted: #9aa0a6;
+          --fg: #e8eaed;
+          --ok: #22c55e;
+          --info: #1e88e5;
+          --err: #c62828;
+          --ok-bg: #0c1a13;
+          --info-bg: #0c1624;
+          --err-bg: #1a0e0e;
+          --chip: #1f2330;
+          --border: #2b2f3a;
+          --link: #8ab4f8;
+          --active-ring: 1px; /* 1px active ring for pills and toggles */
+      }
+
+      * {
+          box-sizing: border-box;
+      }
+
+      html,
+      body {
+          margin: 0;
+          background: var(--bg);
+          color: var(--fg);
+          font: 14px/1.5 system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Ubuntu,
+          Cantarell,
+          'Helvetica Neue',
+          Arial,
+          'Noto Sans';
+      }
+
+      .wrap {
+          max-width: 1100px;
+          margin: 0 auto;
+          padding: 16px 20px;
+      }
+
+      header {
+          position: sticky;
+          top: 0;
+          backdrop-filter: blur(6px);
+          background: color-mix(in srgb, var(--bg) 84%, transparent);
+          border-bottom: 1px solid var(--border);
+          z-index: 10;
+      }
+
+      h1 {
+          font-size: 20px;
+          margin: 0 0 6px;
+      }
+
+      .summary {
+          display: flex;
+          gap: 12px;
+          flex-wrap: wrap;
+          align-items: center;
+      }
+
+      /* Top filter pills */
+      .filter-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 6px 12px;
+          border: 1px solid var(--border);
+          border-radius: 999px;
+          background: var(--panel);
+          text-decoration: none;
+          cursor: pointer;
+          user-select: none;
+          color: var(--fg);
+      }
+
+      .filter-pill.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: color-mix(in srgb, var(--ok) 18%, #000);
+      }
+
+      .filter-pill.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+      }
+
+      .filter-pill.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+      }
+
+      .filter-pill.all {
+          color: #d7dbe0;
+          border-color: var(--border);
+          background: var(--panel);
+      }
+
+      .filter-pill[aria-disabled='true'] {
+          cursor: default;
+          text-decoration: none;
+      }
+
+      .filter-pill:focus,
+      .filter-pill:active {
+          outline: none;
+          box-shadow: none;
+      }
+
+      /* Selected top pill ring via :target */
+      #filter-all:target ~ header .filter-pill[data-k='all'],
+      #filter-errors:target ~ header .filter-pill[data-k='errors'],
+      #filter-infos:target ~ header .filter-pill[data-k='infos'],
+      #filter-story-errors:target ~ header .filter-pill[data-k='story-errors'],
+      #filter-story-warnings:target ~ header .filter-pill[data-k='story-warnings'],
+      #filter-no-api:target ~ header .filter-pill[data-k='no-api'],
+      #filter-doc-errors:target ~ header .filter-pill[data-k='docs'],
+      #filter-docs:target ~ header .filter-pill[data-k='docs'] {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Hidden targets for filtering */
+      #filter-all,
+      #filter-errors,
+      #filter-infos,
+      #filter-story-errors,
+      #filter-story-warnings,
+      #filter-no-api,
+      #filter-doc-errors,
+      #filter-docs {
+          display: none;
+      }
+
+      main {
+          padding: 36px 0 40px;
+      }
+
+      .grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 18px;
+      }
+
+      /* one card per row */
+
+      .card {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          padding: 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          /* Keep a deep-linked card clear of the sticky header when scrolled into view */
+          scroll-margin-top: 110px;
+      }
+
+      /* Highlight the card deep-linked via components.html#<manifest-id> */
+      .card:target {
+          box-shadow: 0 0 0 2px var(--info);
+          border-color: var(--info);
+      }
+
+      .head {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+      }
+
+      .title {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+      }
+
+      .title h2 {
+          font-size: 16px;
+          margin: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .meta {
+          font-size: 12px;
+          color: var(--muted);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .kv {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+      }
+
+      .chip {
+          font-size: 12px;
+          padding: 4px 8px;
+          border-radius: 999px;
+          background: var(--chip);
+          border: 1px solid var(--border);
+      }
+
+      .hint {
+          color: var(--muted);
+          font-size: 12px;
+      }
+
+      .badges {
+          display: flex;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      /* Per-card badges: labels become toggles when clickable */
+      .badge {
+          font-size: 12px;
+          padding: 3px 8px;
+          border-radius: 999px;
+          border: 1px solid var(--border);
+          background: var(--chip);
+          color: #d7dbe0;
+      }
+
+      .badge.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+      }
+
+      .badge.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+      }
+
+      .badge.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .snippet-warning {
+          margin-top: 8px;
+          padding: 8px 10px;
+          border-radius: 8px;
+          border: 1px solid color-mix(in srgb, var(--info) 45%, var(--border));
+          background: var(--info-bg);
+          color: #b3d9ff;
+          font-size: 12px;
+      }
+
+      .as-toggle {
+          cursor: pointer;
+      }
+
+      /* 1px ring on active toggle */
+      .tg-err:checked + label.as-toggle,
+      .tg-info:checked + label.as-toggle,
+      .tg-stories:checked + label.as-toggle,
+      .tg-docs:checked + label.as-toggle,
+      .tg-subcomponents:checked + label.as-toggle,
+      .tg-content:checked + label.as-toggle,
+      .tg-props:checked + label.as-toggle {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Panels: hidden by default, shown when respective toggle checked */
+      .panels {
+          display: grid;
+          gap: 10px;
+      }
+
+      .panel {
+          display: none;
+      }
+
+      .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+
+      .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-props:checked ~ .panels .panel-props {
+          display: grid;
+      }
+
+      /* Colored notes for API error + info */
+      .note {
+          padding: 12px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+      }
+
+      .note.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+          color: #ffd1d4;
+      }
+
+      .note.info {
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+          color: #d6e8ff;
+      }
+
+      .note.ok {
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: var(--ok-bg);
+          color: var(--fg);
+      }
+
+      .note-title {
+          font-weight: 600;
+          margin-bottom: 6px;
+      }
+
+      .note-body {
+          white-space: normal;
+      }
+
+      /* Story error cards */
+      .ex {
+          padding: 10px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          background: #0f131b;
+      }
+
+      .ex.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .row {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      .status-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          display: inline-block;
+      }
+
+      .dot-ok {
+          background: var(--ok);
+      }
+
+      .dot-err {
+          background: var(--err);
+      }
+
+      .ex-name {
+          font-weight: 600;
+      }
+
+      /* Error groups (visible in errors filter) */
+      .error-groups {
+          display: none;
+          margin-bottom: 16px;
+      }
+
+      .group {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          overflow: hidden;
+      }
+
+      .group + .group {
+          margin-top: 12px;
+      }
+
+      .group-header {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 12px 14px;
+          cursor: pointer;
+          border-bottom: 1px solid var(--border);
+      }
+
+      .group-header:hover {
+          background: #141722;
+      }
+
+      .group-title {
+          font-weight: 600;
+          flex: 1;
+      }
+
+      .group-count {
+          font-size: 12px;
+          color: var(--muted);
+      }
+
+      .group-cards {
+          display: none;
+          padding: 12px;
+      }
+
+      .group .card {
+          margin: 12px 0;
+      }
+
+      .group .card:first-child {
+          margin-top: 0;
+      }
+
+      .group .card:last-child {
+          margin-bottom: 0;
+      }
+
+      /* caret rotation */
+      .group-tg:checked + label .caret {
+          transform: rotate(90deg);
+      }
+
+      .caret {
+          transition: transform 0.15s ease;
+      }
+
+      /* toggle body */
+      .group-tg:checked ~ .group-cards {
+          display: block;
+      }
+
+      /* CSS-only filtering of cards via top pills */
+      #filter-errors:target ~ main .card:not(.has-error):not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-infos:target ~ main .card:not(.has-info) {
+          display: none;
+      }
+
+      #filter-story-errors:target ~ main .card:not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-story-warnings:target ~ main .card:not(.has-story-warning) {
+          display: none;
+      }
+
+      #filter-no-api:target ~ main .card:not(.missing-api) {
+          display: none;
+      }
+
+      #filter-doc-errors:target ~ main .card:not(.has-doc-error) {
+          display: none;
+      }
+
+      #filter-docs:target ~ main .card:has(> .tg-docs),
+      #filter-docs:target ~ main .card.is-doc {
+          display: block;
+      }
+
+      #filter-docs:target ~ main .card:not(:has(> .tg-docs)):not(.is-doc) {
+          display: none;
+      }
+
+      #filter-all:target ~ main .card {
+          display: block;
+      }
+
+      /* In errors view, hide standalone component-error cards in the regular grid (they will appear in groups) */
+      #filter-errors:target ~ main .grid .card.has-error {
+          display: none;
+      }
+
+      /* Show grouped section only in errors view */
+      #filter-errors:target ~ main .error-groups {
+          display: block;
+      }
+
+      /* Section titles */
+      .section-title {
+          font-size: 16px;
+          font-weight: 600;
+          color: var(--muted);
+          margin: 24px 0 12px;
+          padding-bottom: 8px;
+          border-bottom: 1px solid var(--border);
+      }
+      .section-title:first-child {
+          margin-top: 0;
+      }
+
+      /* When a toggle is checked, show the corresponding panel */
+      .card > .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+      
+      .card > .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+      }
+      
+      .card > .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+      }
+
+      .card > .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+      }
+
+      .card > .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+      }
+
+      .card > .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+      }
+
+      /* Add vertical spacing around panels only when any panel is visible */
+      .card > .tg-err:checked ~ .panels,
+      .card > .tg-info:checked ~ .panels,
+      .card > .tg-stories:checked ~ .panels,
+      .card > .tg-docs:checked ~ .panels,
+      .card > .tg-subcomponents:checked ~ .panels,
+      .card > .tg-content:checked ~ .panels,
+      .card > .tg-props:checked ~ .panels {
+          margin: 10px 0;
+      }
+
+      /* Optional: a subtle 1px ring on the active badge, using :has() if available */
+      @supports selector(.card:has(.tg-err:checked)) {
+          .card:has(.tg-err:checked) label[for$='-err'],
+          .card:has(.tg-info:checked) label[for$='-info'],
+          .card:has(.tg-stories:checked) label[for$='-stories'],
+          .card:has(.tg-docs:checked) label[for$='-docs'],
+          .card:has(.tg-subcomponents:checked) label[for$='-subcomponents'],
+          .card:has(.tg-content:checked) label[for$='-content'],
+          .card:has(.tg-props:checked) label[for$='-props'] {
+              box-shadow: 0 0 0 1px currentColor;
+              border-color: currentColor;
+          }
+      }
+
+      /* Wrap long lines in code blocks at ~120 characters */
+      pre, code {
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+      pre {
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+          word-break: break-word;
+          overflow-x: auto; /* fallback for extremely long tokens */
+          margin: 8px 0 0;
+      }
+      pre > code {
+          display: block;
+          white-space: inherit;
+          overflow-wrap: inherit;
+          word-break: inherit;
+          inline-size: min(100%, 120ch);
+      }
+
+      /* MDX content container for docs */
+      .mdx-content {
+          background: #0f131b;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 12px;
+          max-height: 400px;
+          overflow-y: auto;
+          margin-top: 8px;
+      }
+  </style>
+</head>
+<body>
+<!-- Hidden targets for the top-level filters -->
+<span id="filter-all"></span>
+<span id="filter-errors"></span>
+<span id="filter-infos"></span>
+<span id="filter-story-errors"></span>
+<span id="filter-story-warnings"></span>
+<span id="filter-no-api"></span>
+<span id="filter-doc-errors"></span>
+<span id="filter-docs"></span>
+<header>
+  <div class="wrap">
+    <h1>Manifest Debugger</h1>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">3/14 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">14/14 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">7/14 without API description</a><span class="filter-pill ok" aria-disabled="true">14 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">2/14 incomplete snippets</a></div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="note ok" style="margin-bottom: 16px;">
+              Using <code>react-component-meta</code>. Generation took <strong>0.0s</strong>.
+            </div>
+    <h2 class="section-title">Components</h2>
+    <div class="grid" role="list">
+      
+<article
+  id="gzmtr-airport-icon"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  missing-api
+  no-doc-error"
+  role="listitem"
+  aria-label="AirportIconComponent">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> AirportIconComponent</h2>
+      <div class="badges">
+        <span class="badge">no API description</span>
+        <label for="c-0-gzmtr-airport-icon-info" class="badge info as-toggle">1 info</label>
+        <label for="c-0-gzmtr-airport-icon-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/gzmtr/icons/airport-icon.stories.tsx">gzmtr-airport-icon · ./src/gzmtr/icons/airport-icon.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-0-gzmtr-airport-icon-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-0-gzmtr-airport-icon-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { AirportIconComponent } from '@railmapgen/svg-assets';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Airport Icon</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const AirportIcon = () =&gt; &lt;AirportIconComponent /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="mtr-airport-icon"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  missing-api
+  no-doc-error"
+  role="listitem"
+  aria-label="AirportIconComponent">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> AirportIconComponent</h2>
+      <div class="badges">
+        <span class="badge">no API description</span>
+        <label for="c-1-mtr-airport-icon-info" class="badge info as-toggle">1 info</label>
+        <label for="c-1-mtr-airport-icon-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/mtr/icons/airport-icon.stories.tsx">mtr-airport-icon · ./src/mtr/icons/airport-icon.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-1-mtr-airport-icon-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-1-mtr-airport-icon-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { AirportIconComponent } from '@railmapgen/svg-assets';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Airport Icon</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const AirportIcon = () =&gt; &lt;AirportIconComponent fill=&quot;var(--rmg-black)&quot; /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="mtr-disney-icon"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  missing-api
+  no-doc-error"
+  role="listitem"
+  aria-label="DisneyIconComponent">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> DisneyIconComponent</h2>
+      <div class="badges">
+        <span class="badge">no API description</span>
+        <label for="c-2-mtr-disney-icon-info" class="badge info as-toggle">1 info</label>
+        <label for="c-2-mtr-disney-icon-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/mtr/icons/disney-icon.stories.tsx">mtr-disney-icon · ./src/mtr/icons/disney-icon.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-2-mtr-disney-icon-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-2-mtr-disney-icon-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { DisneyIconComponent } from '@railmapgen/svg-assets';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disney Icon</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const DisneyIcon = () =&gt; &lt;DisneyIconComponent fill=&quot;var(--rmg-black)&quot; /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="mtr-hsr-icon"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  missing-api
+  no-doc-error"
+  role="listitem"
+  aria-label="HsrIconComponent">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> HsrIconComponent</h2>
+      <div class="badges">
+        <span class="badge">no API description</span>
+        <label for="c-3-mtr-hsr-icon-info" class="badge info as-toggle">1 info</label>
+        <label for="c-3-mtr-hsr-icon-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/mtr/icons/hsr-icon.stories.tsx">mtr-hsr-icon · ./src/mtr/icons/hsr-icon.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-3-mtr-hsr-icon-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-3-mtr-hsr-icon-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { HsrIconComponent } from '@railmapgen/svg-assets';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">HSR Icon</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const HSRIcon = () =&gt; &lt;HsrIconComponent fill=&quot;var(--rmg-black)&quot; /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="gzmtr-intercity-icon"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  missing-api
+  no-doc-error"
+  role="listitem"
+  aria-label="IntercityIconComponent">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> IntercityIconComponent</h2>
+      <div class="badges">
+        <span class="badge">no API description</span>
+        <label for="c-4-gzmtr-intercity-icon-info" class="badge info as-toggle">1 info</label>
+        <label for="c-4-gzmtr-intercity-icon-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/gzmtr/icons/intercity-icon.stories.tsx">gzmtr-intercity-icon · ./src/gzmtr/icons/intercity-icon.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-4-gzmtr-intercity-icon-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-4-gzmtr-intercity-icon-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { IntercityIconComponent } from '@railmapgen/svg-assets';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Intercity Icon</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const IntercityIcon = () =&gt; &lt;IntercityIconComponent /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="gzmtr-line-icon"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="LineIconComponent">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> LineIconComponent</h2>
+      <div class="badges">
+        <label for="c-5-gzmtr-line-icon-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-5-gzmtr-line-icon-info" class="badge info as-toggle">1 info</label>
+        <label for="c-5-gzmtr-line-icon-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/gzmtr/line-icon/line-icon.stories.tsx">gzmtr-line-icon · ./src/gzmtr/line-icon/line-icon.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-5-gzmtr-line-icon-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-5-gzmtr-line-icon-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-5-gzmtr-line-icon-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">8 prop types</span>
+            </div>
+            <pre><code>Component: src/gzmtr/line-icon/line-icon.tsx::default</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>backgroundColour: `#${string}`
+
+classNames?: Partial&lt;Record&lt;LineIconSelector, string | undefined&gt;&gt;
+
+enName: string
+
+foregroundColour: &quot;#000&quot; | &quot;#fff&quot;
+
+passed?: boolean
+
+spanDigits?: boolean
+
+textProps?: Partial&lt;Record&lt;TextElementSelector, Omit&lt;SVGProps&lt;SVGTextElement&gt;, &quot;className&quot;&gt;&gt;&gt;
+
+zhName: string</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { LineIconComponent } from '@railmapgen/svg-assets';
+import { MonoColour } from '@railmapgen/rmg-palette-resources';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Line Icon</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const LineIcon = () =&gt; (
+  &lt;LineIconComponent
+    zhName=&quot;2号线&quot;
+    enName=&quot;Line 2&quot;
+    foregroundColour={MonoColour.white}
+    backgroundColour=&quot;#00629B&quot;
+    spanDigits
+    classNames={CLASSNAMES_OPTIONS.typical}
+    textProps={TEXT_PROPS_OPTIONS.empty}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `CLASSNAMES_OPTIONS`, `TEXT_PROPS_OPTIONS` could not be resolved statically.</div>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="gzmtr-midpoint-station"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="MidpointStationComponent">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> MidpointStationComponent</h2>
+      <div class="badges">
+        <label for="c-6-gzmtr-midpoint-station-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-6-gzmtr-midpoint-station-info" class="badge info as-toggle">1 info</label>
+        <label for="c-6-gzmtr-midpoint-station-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/gzmtr/midpoint/midpoint-station.stories.tsx">gzmtr-midpoint-station · ./src/gzmtr/midpoint/midpoint-station.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-6-gzmtr-midpoint-station-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-6-gzmtr-midpoint-station-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-6-gzmtr-midpoint-station-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">2 prop types</span>
+            </div>
+            <pre><code>Component: src/gzmtr/midpoint/midpoint-station.tsx::default</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>anchorAt?: &quot;text&quot; | &quot;circle&quot;
+
+clockwise?: boolean</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { MidpointStationComponent } from '@railmapgen/svg-assets';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Midpoint Station</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const MidpointStation = () =&gt; &lt;MidpointStationComponent /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="mtr-ngong-ping-360-icon"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  missing-api
+  no-doc-error"
+  role="listitem"
+  aria-label="Np360Icon">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Np360Icon</h2>
+      <div class="badges">
+        <span class="badge">no API description</span>
+        <label for="c-7-mtr-ngong-ping-360-icon-info" class="badge info as-toggle">1 info</label>
+        <label for="c-7-mtr-ngong-ping-360-icon-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/mtr/icons/np360-icon.stories.tsx">mtr-ngong-ping-360-icon · ./src/mtr/icons/np360-icon.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-7-mtr-ngong-ping-360-icon-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-7-mtr-ngong-ping-360-icon-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Np360Icon } from '@railmapgen/svg-assets';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Ngong Ping 360 Icon</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const NgongPing360Icon = () =&gt; &lt;Np360Icon fill=&quot;var(--rmg-black)&quot; /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="gzmtr-railway-icon"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  missing-api
+  no-doc-error"
+  role="listitem"
+  aria-label="RailwayIconComponent">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> RailwayIconComponent</h2>
+      <div class="badges">
+        <span class="badge">no API description</span>
+        <label for="c-8-gzmtr-railway-icon-info" class="badge info as-toggle">1 info</label>
+        <label for="c-8-gzmtr-railway-icon-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/gzmtr/icons/railway-icon.stories.tsx">gzmtr-railway-icon · ./src/gzmtr/icons/railway-icon.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-8-gzmtr-railway-icon-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-8-gzmtr-railway-icon-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { RailwayIconComponent } from '@railmapgen/svg-assets';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Railway Icon</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const RailwayIcon = () =&gt; &lt;RailwayIconComponent /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="fmetro-station-number"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="StationNumberComponent">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> StationNumberComponent</h2>
+      <div class="badges">
+        <label for="c-9-fmetro-station-number-props" class="badge ok as-toggle">10 prop types</label>
+        <label for="c-9-fmetro-station-number-info" class="badge info as-toggle">1 info</label>
+        <label for="c-9-fmetro-station-number-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/fmetro/station-icon/station-number.stories.tsx">fmetro-station-number · ./src/fmetro/station-icon/station-number.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-9-fmetro-station-number-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-9-fmetro-station-number-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-9-fmetro-station-number-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">10 prop types</span>
+            </div>
+            <pre><code>Component: src/fmetro/station-icon/station-number.tsx::default</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>alwaysShowColouredBorder?: boolean
+
+bolderBorder?: boolean
+
+classNames?: Partial&lt;Record&lt;StationNumberSelector, string | undefined&gt;&gt;
+
+lineNum?: string
+
+passed?: boolean
+
+size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;
+
+stnNum?: string
+
+strokeColour: string
+
+textProps?: Omit&lt;SVGProps&lt;SVGTextElement&gt;, &quot;className&quot;&gt;
+
+useSameScale?: boolean</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { StationNumberComponent } from '@railmapgen/svg-assets';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Station Number</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const StationNumber = () =&gt; (
+  &lt;StationNumberComponent
+    lineNum=&quot;F2&quot;
+    stnNum=&quot;20&quot;
+    strokeColour=&quot;#F5333F&quot;
+    size=&quot;md&quot;
+    classNames={{ digits: &#39;rmg-name__en&#39; }}
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="gzmtr-station-number"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="StationNumberComponent">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> StationNumberComponent</h2>
+      <div class="badges">
+        <label for="c-10-gzmtr-station-number-props" class="badge ok as-toggle">10 prop types</label>
+        <label for="c-10-gzmtr-station-number-info" class="badge info as-toggle">1 info</label>
+        <label for="c-10-gzmtr-station-number-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/gzmtr/station-icon/station-number.stories.tsx">gzmtr-station-number · ./src/gzmtr/station-icon/station-number.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-10-gzmtr-station-number-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-10-gzmtr-station-number-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-10-gzmtr-station-number-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">10 prop types</span>
+            </div>
+            <pre><code>Component: src/gzmtr/station-icon/station-number.tsx::default</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>alwaysShowColouredBorder?: boolean
+
+bolderBorder?: boolean
+
+classNames?: Partial&lt;Record&lt;StationNumberSelector, string | undefined&gt;&gt;
+
+lineNum?: string
+
+passed?: boolean
+
+size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot;
+
+stnNum?: string
+
+strokeColour: string
+
+textProps?: Omit&lt;SVGProps&lt;SVGTextElement&gt;, &quot;className&quot;&gt;
+
+useSameScale?: boolean</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { StationNumberComponent } from '@railmapgen/svg-assets';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Station Number</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const StationNumber = () =&gt; (
+  &lt;StationNumberComponent
+    lineNum=&quot;2&quot;
+    stnNum=&quot;01&quot;
+    strokeColour=&quot;#00629B&quot;
+    size=&quot;md&quot;
+    classNames={CLASSNAMES_OPTIONS.typical}
+    textProps={TEXT_PROPS_OPTIONS.empty}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `CLASSNAMES_OPTIONS`, `TEXT_PROPS_OPTIONS` could not be resolved statically.</div>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="gzmtr-connecting-station-2026"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="WrappedDemo">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> WrappedDemo</h2>
+      <div class="badges">
+        <label for="c-11-gzmtr-connecting-station-2026-err" class="badge err as-toggle">API error</label>
+        <label for="c-11-gzmtr-connecting-station-2026-info" class="badge info as-toggle">1 info</label>
+        <label for="c-11-gzmtr-connecting-station-2026-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/gzmtr/station-icon/connecting-station-2026.stories.tsx">gzmtr-connecting-station-2026 · ./src/gzmtr/station-icon/connecting-station-2026.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-11-gzmtr-connecting-station-2026-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-11-gzmtr-connecting-station-2026-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-11-gzmtr-connecting-station-2026-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>No component file found for the &quot;WrappedDemo&quot; component.
+src/gzmtr/station-icon/connecting-station-2026.stories.tsx: (118:0)
+&gt; 118 | export default {
+      | ^
+
+./src/gzmtr/station-icon/connecting-station-2026.stories.tsx:
+import type { StoryObj } from &#39;@storybook/react-vite&#39;;
+import &#39;../../index.css&#39;;
+import { useContext, useEffect, useMemo, useRef, useState } from &#39;react&#39;;
+import SvgAssetsContext from &#39;../../utils/context/svg-assets-context&#39;;
+import SvgAssetsContextProvider from &#39;../../utils/context/svg-assets-context-provider&#39;;
+import { ICON_FULL_HEIGHT } from &#39;../constants&#39;;
+import ConnectingStation2026Component, {
+    type ConnectingStation2026Handle,
+    type ConnectingStation2026Props,
+} from &#39;./connecting-station-2026&#39;;
+import { stationOptions } from &#39;./station-options&#39;;
+
+const DEFAULT_DISTANCE = 1.3 * ICON_FULL_HEIGHT;
+
+const extendedStationOptions: Record&lt;string, ConnectingStation2026Props[&#39;stations&#39;][number]&gt; = {
+    Taojin: [{ strokeColour: &#39;#C5003E&#39;, lineNum: &#39;5&#39;, stnNum: &#39;08&#39; }],
+    &#39;Jianshe 6th Road&#39;: [
+        { strokeColour: &#39;#59621D&#39;, lineNum: &#39;12&#39;, stnNum: &#39;14&#39; },
+        { strokeColour: &#39;#8E8C13&#39;, lineNum: &#39;13&#39;, stnNum: &#39;12&#39; },
+    ],
+    ...stationOptions,
+};
+
+type StationOptionName = keyof typeof extendedStationOptions;
+type ConnectingStation2026StoryArgs = Omit&lt;ConnectingStation2026Props, &#39;stations&#39; | &#39;columns&#39;&gt; &amp; {
+    firstStationSet: StationOptionName;
+    secondStationSet: StationOptionName;
+    firstColumns: number;
+    secondColumns: number;
+};
+
+const Demo = ({
+    firstStationSet,
+    secondStationSet,
+    firstColumns,
+    secondColumns,
+    ...props
+}: ConnectingStation2026StoryArgs) =&gt; {
+    const ref = useRef&lt;ConnectingStation2026Handle&gt;(null);
+    const [boundingBoxes, setBoundingBoxes] = useState&lt;[SVGRect, SVGRect]&gt;();
+    const { update, updateId } = useContext(SvgAssetsContext);
+    const stations = useMemo&lt;ConnectingStation2026Props[&#39;stations&#39;]&gt;(
+        () =&gt; [extendedStationOptions[firstStationSet], extendedStationOptions[secondStationSet]],
+        [firstStationSet, secondStationSet]
+    );
+    const columns = useMemo&lt;[number, number]&gt;(() =&gt; [firstColumns, secondColumns], [firstColumns, secondColumns]);
+
+    useEffect(() =&gt; {
+        const debugWindow = window as Window &amp; {
+            update?: typeof update;
+            ref?: ConnectingStation2026Handle | null;
+        };
+        debugWindow.update = update;
+        debugWindow.ref = ref.current;
+    }, [update]);
+
+    useEffect(() =&gt; {
+        let timer: number | undefined;
+        let frame: number | undefined;
+        let cancelled = false;
+
+        document.fonts.ready.then(() =&gt; {
+            if (cancelled) {
+                return;
+            }
+
+            timer = window.setTimeout(() =&gt; {
+                frame = requestAnimationFrame(() =&gt; {
+                    if (ref.current) {
+                        setBoundingBoxes(ref.current.getCorrectedBBox());
+                    }
+                });
+            }, 120);
+        });
+
+        return () =&gt; {
+            cancelled = true;
+            if (timer !== undefined) {
+                window.clearTimeout(timer);
+            }
+            if (frame !== undefined) {
+                cancelAnimationFrame(frame);
+            }
+        };
+    }, [stations, columns, props.anchorAt, props.connection, props.distance, props.topHeavy, updateId]);
+
+    return (
+        &lt;&gt;
+            &lt;ConnectingStation2026Component {...props} ref={ref} stations={stations} columns={columns} /&gt;
+            {boundingBoxes &amp;&amp; (
+                &lt;&gt;
+                    &lt;rect
+                        x={boundingBoxes[0].x}
+                        y={boundingBoxes[0].y}
+                        width={boundingBoxes[0].width}
+                        height={boundingBoxes[0].height}
+                        className=&quot;shining-border&quot;
+                    /&gt;
+                    &lt;rect
+                        x={boundingBoxes[1].x}
+                        y={boundingBoxes[1].y}
+                        width={boundingBoxes[1].width}
+                        height={boundingBoxes[1].height}
+                        className=&quot;shining-border&quot;
+                    /&gt;
+                &lt;/&gt;
+            )}
+        &lt;/&gt;
+    );
+};
+
+const WrappedDemo = (props: ConnectingStation2026StoryArgs) =&gt; (
+    &lt;SvgAssetsContextProvider&gt;
+        &lt;Demo {...props} /&gt;
+    &lt;/SvgAssetsContextProvider&gt;
+);
+
+export default {
+    title: &#39;GZMTR/Connecting Station 2026&#39;,
+    component: WrappedDemo,
+};
+
+type Story = StoryObj&lt;typeof WrappedDemo&gt;;
+
+export const ConnectingStation2026: Story = {
+    args: {
+        firstStationSet: &#39;Taojin&#39;,
+        secondStationSet: &#39;Jianshe 6th Road&#39;,
+        firstColumns: 1,
+        secondColumns: 1,
+        connection: [&#39;left&#39;, &#39;below&#39;],
+        distance: DEFAULT_DISTANCE,
+        classNames: { digits: &#39;rmg-name__en&#39; },
+    },
+    argTypes: {
+        firstStationSet: {
+            options: Object.keys(extendedStationOptions),
+            control: { type: &#39;select&#39; },
+        },
+        secondStationSet: {
+            options: Object.keys(extendedStationOptions),
+            control: { type: &#39;select&#39; },
+        },
+        firstColumns: {
+            control: { type: &#39;range&#39;, min: 1, max: 5, step: 1 },
+        },
+        secondColumns: {
+            control: { type: &#39;range&#39;, min: 1, max: 5, step: 1 },
+        },
+        connection: {
+            control: &#39;inline-radio&#39;,
+            options: [
+                [&#39;left&#39;, &#39;above&#39;],
+                [&#39;left&#39;, &#39;below&#39;],
+                [&#39;right&#39;, &#39;above&#39;],
+                [&#39;right&#39;, &#39;below&#39;],
+            ],
+        },
+        anchorAt: {
+            control: &#39;number&#39;,
+        },
+        distance: {
+            control: { type: &#39;range&#39;, min: 0, max: 50, step: 0.1 },
+        },
+    },
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { ConnectingStation2026Component, SvgAssetsContextProvider } from '@railmapgen/svg-assets';
+import { ICON_FULL_HEIGHT } from '../constants';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Connecting Station 2026</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ConnectingStation2026 = () =&gt; (
+  &lt;WrappedDemo
+    firstStationSet=&quot;Taojin&quot;
+    secondStationSet=&quot;Jianshe 6th Road&quot;
+    firstColumns={1}
+    secondColumns={1}
+    connection={[&#39;left&#39;, &#39;below&#39;]}
+    distance={1.3 * ICON_FULL_HEIGHT}
+    classNames={{ digits: &#39;rmg-name__en&#39; }}
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="gzmtr-interchange-station-2024"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="WrappedDemo">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> WrappedDemo</h2>
+      <div class="badges">
+        <label for="c-12-gzmtr-interchange-station-2024-err" class="badge err as-toggle">API error</label>
+        <label for="c-12-gzmtr-interchange-station-2024-info" class="badge info as-toggle">1 info</label>
+        <label for="c-12-gzmtr-interchange-station-2024-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/gzmtr/station-icon/interchange-station-2024.stories.tsx">gzmtr-interchange-station-2024 · ./src/gzmtr/station-icon/interchange-station-2024.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-12-gzmtr-interchange-station-2024-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-12-gzmtr-interchange-station-2024-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-12-gzmtr-interchange-station-2024-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>No component file found for the &quot;WrappedDemo&quot; component.
+src/gzmtr/station-icon/interchange-station-2024.stories.tsx: (71:0)
+&gt; 71 | export default {
+     | ^
+
+./src/gzmtr/station-icon/interchange-station-2024.stories.tsx:
+import InterchangeStation2024Component, {
+    type Coordinates,
+    type InterchangeStation2024Handle,
+    type InterchangeStation2024Props,
+} from &#39;./interchange-station-2024&#39;;
+import &#39;../../index.css&#39;;
+import type { StoryObj } from &#39;@storybook/react-vite&#39;;
+import { useContext, useEffect, useRef, useState } from &#39;react&#39;;
+import SvgAssetsContext from &#39;../../utils/context/svg-assets-context&#39;;
+import SvgAssetsContextProvider from &#39;../../utils/context/svg-assets-context-provider&#39;;
+import { stationOptions } from &#39;./station-options&#39;;
+
+const Demo = (props: InterchangeStation2024Props) =&gt; {
+    const [coordinates, setCoordinates] = useState&lt;Coordinates[]&gt;([]);
+    const [borderBox, setBorderBox] = useState&lt;SVGRect&gt;();
+
+    const { update } = useContext(SvgAssetsContext);
+    const ref = useRef&lt;InterchangeStation2024Handle&gt;(null);
+
+    useEffect(() =&gt; {
+        if (ref.current) {
+            setCoordinates(ref.current.getCoordinates());
+            setBorderBox(ref.current.getCorrectedBBox());
+        }
+    }, [ref.current, props.stations, props.columns, props.topHeavy, props.anchorAt, props.osiPosition]);
+
+    useEffect(() =&gt; {
+        const debugWindow = window as Window &amp; {
+            update?: typeof update;
+            ref?: InterchangeStation2024Handle | null;
+        };
+        debugWindow.update = update;
+        debugWindow.ref = ref.current;
+    }, [update, ref.current]);
+
+    return (
+        &lt;&gt;
+            &lt;InterchangeStation2024Component {...props} ref={ref} /&gt;
+            &lt;g transform=&quot;translate(40,40)&quot;&gt;
+                &lt;rect height={60} width={60} fill=&quot;white&quot; /&gt;
+                &lt;text fontSize={10}&gt;
+                    {coordinates.map((coord, index) =&gt; (
+                        // biome-ignore lint/suspicious/noArrayIndexKey: These stateless debug labels are identified by their list positions.
+                        &lt;tspan x={0} dy={10} key={index}&gt;
+                            ({coord.join(&#39;, &#39;)})
+                        &lt;/tspan&gt;
+                    ))}
+                &lt;/text&gt;
+            &lt;/g&gt;
+            {borderBox &amp;&amp; (
+                &lt;rect
+                    x={borderBox.x}
+                    y={borderBox.y}
+                    width={borderBox.width}
+                    height={borderBox.height}
+                    className=&quot;shining-border&quot;
+                /&gt;
+            )}
+        &lt;/&gt;
+    );
+};
+
+const WrappedDemo = (props: InterchangeStation2024Props) =&gt; {
+    return (
+        &lt;SvgAssetsContextProvider&gt;
+            &lt;Demo {...props} /&gt;
+        &lt;/SvgAssetsContextProvider&gt;
+    );
+};
+
+export default {
+    title: &#39;GZMTR/Interchange Station 2024&#39;,
+    component: WrappedDemo,
+};
+
+type Story = StoryObj&lt;typeof InterchangeStation2024Component&gt;;
+
+export const InterchangeStation2024: Story = {
+    args: {
+        stations: [],
+        classNames: { digits: &#39;rmg-name__en&#39; },
+    },
+    argTypes: {
+        stations: {
+            options: Object.keys(stationOptions),
+            mapping: stationOptions,
+            control: {
+                type: &#39;select&#39;,
+            },
+        },
+        columns: {
+            control: { type: &#39;range&#39;, min: 1, max: 5, step: 1 },
+        },
+        topHeavy: {
+            options: [true, false],
+            control: { type: &#39;radio&#39; },
+        },
+        anchorAt: {
+            control: { type: &#39;range&#39;, min: -1, max: 3, step: 1 },
+        },
+        osiPosition: {
+            options: [&#39;left&#39;, &#39;right&#39;],
+            control: { type: &#39;radio&#39; },
+        },
+    },
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { InterchangeStation2024Component, SvgAssetsContextProvider } from '@railmapgen/svg-assets';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Interchange Station 2024</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const InterchangeStation2024 = () =&gt; (
+  &lt;WrappedDemo stations={[]} classNames={{ digits: &#39;rmg-name__en&#39; }} /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="utils-svg-assets-context"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="WrappedDemo">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> WrappedDemo</h2>
+      <div class="badges">
+        <label for="c-13-utils-svg-assets-context-err" class="badge err as-toggle">API error</label>
+        <label for="c-13-utils-svg-assets-context-info" class="badge info as-toggle">1 info</label>
+        <label for="c-13-utils-svg-assets-context-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/utils/context/svg-assets-context.stories.tsx">utils-svg-assets-context · ./src/utils/context/svg-assets-context.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-13-utils-svg-assets-context-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-13-utils-svg-assets-context-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-13-utils-svg-assets-context-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>No component file found for the &quot;WrappedDemo&quot; component.
+src/utils/context/svg-assets-context.stories.tsx: (83:0)
+&gt; 83 | export default {
+     | ^
+
+./src/utils/context/svg-assets-context.stories.tsx:
+import type { StoryObj } from &#39;@storybook/react-vite&#39;;
+import type { KeyboardEvent, ReactNode } from &#39;react&#39;;
+import { useContext, useState } from &#39;react&#39;;
+import { StationNumber } from &#39;../../gzmtr&#39;;
+import { SvgAssetsContext } from &#39;../index&#39;;
+import SvgAssetsContextProvider from &#39;./svg-assets-context-provider&#39;;
+
+const handleControlKeyDown = (event: KeyboardEvent&lt;SVGTextElement&gt;, action: () =&gt; void) =&gt; {
+    if (event.key === &#39;Enter&#39; || event.key === &#39; &#39;) {
+        event.preventDefault();
+        action();
+    }
+};
+
+type SvgTextButtonProps = {
+    children: ReactNode;
+    onActivate: () =&gt; void;
+    x?: number;
+};
+
+const SvgTextButton = ({ children, onActivate, x }: SvgTextButtonProps) =&gt; (
+    // biome-ignore lint/a11y/useSemanticElements: SVG-only story control; a native button would require foreignObject.
+    &lt;text
+        x={x}
+        role=&quot;button&quot;
+        tabIndex={0}
+        onClick={onActivate}
+        onKeyDown={event =&gt; handleControlKeyDown(event, onActivate)}
+    &gt;
+        {children}
+    &lt;/text&gt;
+);
+
+const Demo = () =&gt; {
+    const { update } = useContext(SvgAssetsContext);
+
+    const [textClassName, setTextClassName] = useState(&#39;rmg-name__en&#39;);
+
+    return (
+        &lt;g&gt;
+            &lt;g&gt;
+                &lt;StationNumber
+                    transform=&quot;translate(0,-20)&quot;
+                    lineNum=&quot;GF&quot;
+                    stnNum=&quot;22&quot;
+                    strokeColour=&quot;red&quot;
+                    classNames={{ digits: textClassName }}
+                /&gt;
+                &lt;StationNumber
+                    transform=&quot;translate(0,20)&quot;
+                    lineNum=&quot;IJ&quot;
+                    stnNum=&quot;11&quot;
+                    strokeColour=&quot;red&quot;
+                    classNames={{ digits: textClassName }}
+                /&gt;
+            &lt;/g&gt;
+
+            &lt;g fontSize={10} transform=&quot;translate(-80,80)&quot;&gt;
+                &lt;rect y={-10} height={15} width={150} fill=&quot;white&quot; /&gt;
+                &lt;SvgTextButton onActivate={() =&gt; setTextClassName(&#39;rmg-name__en&#39;)}&gt;Sans-serif&lt;/SvgTextButton&gt;
+                &lt;SvgTextButton x={50} onActivate={() =&gt; setTextClassName(&#39;rmg-name__serif&#39;)}&gt;
+                    Serif
+                &lt;/SvgTextButton&gt;
+                &lt;SvgTextButton x={80} onActivate={() =&gt; setTextClassName(&#39;rmg-name__mono&#39;)}&gt;
+                    Mono
+                &lt;/SvgTextButton&gt;
+                &lt;SvgTextButton x={115} onActivate={update}&gt;
+                    Update size
+                &lt;/SvgTextButton&gt;
+            &lt;/g&gt;
+        &lt;/g&gt;
+    );
+};
+
+const WrappedDemo = () =&gt; {
+    return (
+        &lt;SvgAssetsContextProvider&gt;
+            &lt;Demo /&gt;
+        &lt;/SvgAssetsContextProvider&gt;
+    );
+};
+
+export default {
+    title: &#39;Utils/SVG Assets Context&#39;,
+    component: WrappedDemo,
+};
+
+type Story = StoryObj&lt;typeof WrappedDemo&gt;;
+
+export const SVGAssetContextDemo: Story = {};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { StationNumber, SvgAssetsContextProvider } from '@railmapgen/svg-assets';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">SVG Asset Context Demo</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const SVGAssetContextDemo = () =&gt; &lt;WrappedDemo /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+    </div>
+    <div class="error-groups" role="region" aria-label="API error groups">
+        <section class="group">
+          <input id="no-component-import-found-toggle" class="group-tg" type="checkbox" hidden />
+          <label for="no-component-import-found-toggle" class="group-header">
+            <span class="caret">▸</span>
+            <span class="group-title">No component import found</span>
+            <span class="group-count">3</span>
+          </label>
+          <div class="group-cards">
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="WrappedDemo">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> WrappedDemo</h2>
+      <div class="badges">
+        <label for="c-error-0-gzmtr-connecting-station-2026-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-0-gzmtr-connecting-station-2026-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-0-gzmtr-connecting-station-2026-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/gzmtr/station-icon/connecting-station-2026.stories.tsx">gzmtr-connecting-station-2026 · ./src/gzmtr/station-icon/connecting-station-2026.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-0-gzmtr-connecting-station-2026-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-0-gzmtr-connecting-station-2026-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-0-gzmtr-connecting-station-2026-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>No component file found for the &quot;WrappedDemo&quot; component.
+src/gzmtr/station-icon/connecting-station-2026.stories.tsx: (118:0)
+&gt; 118 | export default {
+      | ^
+
+./src/gzmtr/station-icon/connecting-station-2026.stories.tsx:
+import type { StoryObj } from &#39;@storybook/react-vite&#39;;
+import &#39;../../index.css&#39;;
+import { useContext, useEffect, useMemo, useRef, useState } from &#39;react&#39;;
+import SvgAssetsContext from &#39;../../utils/context/svg-assets-context&#39;;
+import SvgAssetsContextProvider from &#39;../../utils/context/svg-assets-context-provider&#39;;
+import { ICON_FULL_HEIGHT } from &#39;../constants&#39;;
+import ConnectingStation2026Component, {
+    type ConnectingStation2026Handle,
+    type ConnectingStation2026Props,
+} from &#39;./connecting-station-2026&#39;;
+import { stationOptions } from &#39;./station-options&#39;;
+
+const DEFAULT_DISTANCE = 1.3 * ICON_FULL_HEIGHT;
+
+const extendedStationOptions: Record&lt;string, ConnectingStation2026Props[&#39;stations&#39;][number]&gt; = {
+    Taojin: [{ strokeColour: &#39;#C5003E&#39;, lineNum: &#39;5&#39;, stnNum: &#39;08&#39; }],
+    &#39;Jianshe 6th Road&#39;: [
+        { strokeColour: &#39;#59621D&#39;, lineNum: &#39;12&#39;, stnNum: &#39;14&#39; },
+        { strokeColour: &#39;#8E8C13&#39;, lineNum: &#39;13&#39;, stnNum: &#39;12&#39; },
+    ],
+    ...stationOptions,
+};
+
+type StationOptionName = keyof typeof extendedStationOptions;
+type ConnectingStation2026StoryArgs = Omit&lt;ConnectingStation2026Props, &#39;stations&#39; | &#39;columns&#39;&gt; &amp; {
+    firstStationSet: StationOptionName;
+    secondStationSet: StationOptionName;
+    firstColumns: number;
+    secondColumns: number;
+};
+
+const Demo = ({
+    firstStationSet,
+    secondStationSet,
+    firstColumns,
+    secondColumns,
+    ...props
+}: ConnectingStation2026StoryArgs) =&gt; {
+    const ref = useRef&lt;ConnectingStation2026Handle&gt;(null);
+    const [boundingBoxes, setBoundingBoxes] = useState&lt;[SVGRect, SVGRect]&gt;();
+    const { update, updateId } = useContext(SvgAssetsContext);
+    const stations = useMemo&lt;ConnectingStation2026Props[&#39;stations&#39;]&gt;(
+        () =&gt; [extendedStationOptions[firstStationSet], extendedStationOptions[secondStationSet]],
+        [firstStationSet, secondStationSet]
+    );
+    const columns = useMemo&lt;[number, number]&gt;(() =&gt; [firstColumns, secondColumns], [firstColumns, secondColumns]);
+
+    useEffect(() =&gt; {
+        const debugWindow = window as Window &amp; {
+            update?: typeof update;
+            ref?: ConnectingStation2026Handle | null;
+        };
+        debugWindow.update = update;
+        debugWindow.ref = ref.current;
+    }, [update]);
+
+    useEffect(() =&gt; {
+        let timer: number | undefined;
+        let frame: number | undefined;
+        let cancelled = false;
+
+        document.fonts.ready.then(() =&gt; {
+            if (cancelled) {
+                return;
+            }
+
+            timer = window.setTimeout(() =&gt; {
+                frame = requestAnimationFrame(() =&gt; {
+                    if (ref.current) {
+                        setBoundingBoxes(ref.current.getCorrectedBBox());
+                    }
+                });
+            }, 120);
+        });
+
+        return () =&gt; {
+            cancelled = true;
+            if (timer !== undefined) {
+                window.clearTimeout(timer);
+            }
+            if (frame !== undefined) {
+                cancelAnimationFrame(frame);
+            }
+        };
+    }, [stations, columns, props.anchorAt, props.connection, props.distance, props.topHeavy, updateId]);
+
+    return (
+        &lt;&gt;
+            &lt;ConnectingStation2026Component {...props} ref={ref} stations={stations} columns={columns} /&gt;
+            {boundingBoxes &amp;&amp; (
+                &lt;&gt;
+                    &lt;rect
+                        x={boundingBoxes[0].x}
+                        y={boundingBoxes[0].y}
+                        width={boundingBoxes[0].width}
+                        height={boundingBoxes[0].height}
+                        className=&quot;shining-border&quot;
+                    /&gt;
+                    &lt;rect
+                        x={boundingBoxes[1].x}
+                        y={boundingBoxes[1].y}
+                        width={boundingBoxes[1].width}
+                        height={boundingBoxes[1].height}
+                        className=&quot;shining-border&quot;
+                    /&gt;
+                &lt;/&gt;
+            )}
+        &lt;/&gt;
+    );
+};
+
+const WrappedDemo = (props: ConnectingStation2026StoryArgs) =&gt; (
+    &lt;SvgAssetsContextProvider&gt;
+        &lt;Demo {...props} /&gt;
+    &lt;/SvgAssetsContextProvider&gt;
+);
+
+export default {
+    title: &#39;GZMTR/Connecting Station 2026&#39;,
+    component: WrappedDemo,
+};
+
+type Story = StoryObj&lt;typeof WrappedDemo&gt;;
+
+export const ConnectingStation2026: Story = {
+    args: {
+        firstStationSet: &#39;Taojin&#39;,
+        secondStationSet: &#39;Jianshe 6th Road&#39;,
+        firstColumns: 1,
+        secondColumns: 1,
+        connection: [&#39;left&#39;, &#39;below&#39;],
+        distance: DEFAULT_DISTANCE,
+        classNames: { digits: &#39;rmg-name__en&#39; },
+    },
+    argTypes: {
+        firstStationSet: {
+            options: Object.keys(extendedStationOptions),
+            control: { type: &#39;select&#39; },
+        },
+        secondStationSet: {
+            options: Object.keys(extendedStationOptions),
+            control: { type: &#39;select&#39; },
+        },
+        firstColumns: {
+            control: { type: &#39;range&#39;, min: 1, max: 5, step: 1 },
+        },
+        secondColumns: {
+            control: { type: &#39;range&#39;, min: 1, max: 5, step: 1 },
+        },
+        connection: {
+            control: &#39;inline-radio&#39;,
+            options: [
+                [&#39;left&#39;, &#39;above&#39;],
+                [&#39;left&#39;, &#39;below&#39;],
+                [&#39;right&#39;, &#39;above&#39;],
+                [&#39;right&#39;, &#39;below&#39;],
+            ],
+        },
+        anchorAt: {
+            control: &#39;number&#39;,
+        },
+        distance: {
+            control: { type: &#39;range&#39;, min: 0, max: 50, step: 0.1 },
+        },
+    },
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { ConnectingStation2026Component, SvgAssetsContextProvider } from '@railmapgen/svg-assets';
+import { ICON_FULL_HEIGHT } from '../constants';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Connecting Station 2026</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ConnectingStation2026 = () =&gt; (
+  &lt;WrappedDemo
+    firstStationSet=&quot;Taojin&quot;
+    secondStationSet=&quot;Jianshe 6th Road&quot;
+    firstColumns={1}
+    secondColumns={1}
+    connection={[&#39;left&#39;, &#39;below&#39;]}
+    distance={1.3 * ICON_FULL_HEIGHT}
+    classNames={{ digits: &#39;rmg-name__en&#39; }}
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="WrappedDemo">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> WrappedDemo</h2>
+      <div class="badges">
+        <label for="c-error-1-gzmtr-interchange-station-2024-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-1-gzmtr-interchange-station-2024-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-1-gzmtr-interchange-station-2024-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/gzmtr/station-icon/interchange-station-2024.stories.tsx">gzmtr-interchange-station-2024 · ./src/gzmtr/station-icon/interchange-station-2024.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-1-gzmtr-interchange-station-2024-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-1-gzmtr-interchange-station-2024-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-1-gzmtr-interchange-station-2024-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>No component file found for the &quot;WrappedDemo&quot; component.
+src/gzmtr/station-icon/interchange-station-2024.stories.tsx: (71:0)
+&gt; 71 | export default {
+     | ^
+
+./src/gzmtr/station-icon/interchange-station-2024.stories.tsx:
+import InterchangeStation2024Component, {
+    type Coordinates,
+    type InterchangeStation2024Handle,
+    type InterchangeStation2024Props,
+} from &#39;./interchange-station-2024&#39;;
+import &#39;../../index.css&#39;;
+import type { StoryObj } from &#39;@storybook/react-vite&#39;;
+import { useContext, useEffect, useRef, useState } from &#39;react&#39;;
+import SvgAssetsContext from &#39;../../utils/context/svg-assets-context&#39;;
+import SvgAssetsContextProvider from &#39;../../utils/context/svg-assets-context-provider&#39;;
+import { stationOptions } from &#39;./station-options&#39;;
+
+const Demo = (props: InterchangeStation2024Props) =&gt; {
+    const [coordinates, setCoordinates] = useState&lt;Coordinates[]&gt;([]);
+    const [borderBox, setBorderBox] = useState&lt;SVGRect&gt;();
+
+    const { update } = useContext(SvgAssetsContext);
+    const ref = useRef&lt;InterchangeStation2024Handle&gt;(null);
+
+    useEffect(() =&gt; {
+        if (ref.current) {
+            setCoordinates(ref.current.getCoordinates());
+            setBorderBox(ref.current.getCorrectedBBox());
+        }
+    }, [ref.current, props.stations, props.columns, props.topHeavy, props.anchorAt, props.osiPosition]);
+
+    useEffect(() =&gt; {
+        const debugWindow = window as Window &amp; {
+            update?: typeof update;
+            ref?: InterchangeStation2024Handle | null;
+        };
+        debugWindow.update = update;
+        debugWindow.ref = ref.current;
+    }, [update, ref.current]);
+
+    return (
+        &lt;&gt;
+            &lt;InterchangeStation2024Component {...props} ref={ref} /&gt;
+            &lt;g transform=&quot;translate(40,40)&quot;&gt;
+                &lt;rect height={60} width={60} fill=&quot;white&quot; /&gt;
+                &lt;text fontSize={10}&gt;
+                    {coordinates.map((coord, index) =&gt; (
+                        // biome-ignore lint/suspicious/noArrayIndexKey: These stateless debug labels are identified by their list positions.
+                        &lt;tspan x={0} dy={10} key={index}&gt;
+                            ({coord.join(&#39;, &#39;)})
+                        &lt;/tspan&gt;
+                    ))}
+                &lt;/text&gt;
+            &lt;/g&gt;
+            {borderBox &amp;&amp; (
+                &lt;rect
+                    x={borderBox.x}
+                    y={borderBox.y}
+                    width={borderBox.width}
+                    height={borderBox.height}
+                    className=&quot;shining-border&quot;
+                /&gt;
+            )}
+        &lt;/&gt;
+    );
+};
+
+const WrappedDemo = (props: InterchangeStation2024Props) =&gt; {
+    return (
+        &lt;SvgAssetsContextProvider&gt;
+            &lt;Demo {...props} /&gt;
+        &lt;/SvgAssetsContextProvider&gt;
+    );
+};
+
+export default {
+    title: &#39;GZMTR/Interchange Station 2024&#39;,
+    component: WrappedDemo,
+};
+
+type Story = StoryObj&lt;typeof InterchangeStation2024Component&gt;;
+
+export const InterchangeStation2024: Story = {
+    args: {
+        stations: [],
+        classNames: { digits: &#39;rmg-name__en&#39; },
+    },
+    argTypes: {
+        stations: {
+            options: Object.keys(stationOptions),
+            mapping: stationOptions,
+            control: {
+                type: &#39;select&#39;,
+            },
+        },
+        columns: {
+            control: { type: &#39;range&#39;, min: 1, max: 5, step: 1 },
+        },
+        topHeavy: {
+            options: [true, false],
+            control: { type: &#39;radio&#39; },
+        },
+        anchorAt: {
+            control: { type: &#39;range&#39;, min: -1, max: 3, step: 1 },
+        },
+        osiPosition: {
+            options: [&#39;left&#39;, &#39;right&#39;],
+            control: { type: &#39;radio&#39; },
+        },
+    },
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { InterchangeStation2024Component, SvgAssetsContextProvider } from '@railmapgen/svg-assets';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Interchange Station 2024</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const InterchangeStation2024 = () =&gt; (
+  &lt;WrappedDemo stations={[]} classNames={{ digits: &#39;rmg-name__en&#39; }} /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="WrappedDemo">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> WrappedDemo</h2>
+      <div class="badges">
+        <label for="c-error-2-utils-svg-assets-context-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-2-utils-svg-assets-context-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-2-utils-svg-assets-context-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/utils/context/svg-assets-context.stories.tsx">utils-svg-assets-context · ./src/utils/context/svg-assets-context.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-2-utils-svg-assets-context-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-2-utils-svg-assets-context-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-2-utils-svg-assets-context-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>No component file found for the &quot;WrappedDemo&quot; component.
+src/utils/context/svg-assets-context.stories.tsx: (83:0)
+&gt; 83 | export default {
+     | ^
+
+./src/utils/context/svg-assets-context.stories.tsx:
+import type { StoryObj } from &#39;@storybook/react-vite&#39;;
+import type { KeyboardEvent, ReactNode } from &#39;react&#39;;
+import { useContext, useState } from &#39;react&#39;;
+import { StationNumber } from &#39;../../gzmtr&#39;;
+import { SvgAssetsContext } from &#39;../index&#39;;
+import SvgAssetsContextProvider from &#39;./svg-assets-context-provider&#39;;
+
+const handleControlKeyDown = (event: KeyboardEvent&lt;SVGTextElement&gt;, action: () =&gt; void) =&gt; {
+    if (event.key === &#39;Enter&#39; || event.key === &#39; &#39;) {
+        event.preventDefault();
+        action();
+    }
+};
+
+type SvgTextButtonProps = {
+    children: ReactNode;
+    onActivate: () =&gt; void;
+    x?: number;
+};
+
+const SvgTextButton = ({ children, onActivate, x }: SvgTextButtonProps) =&gt; (
+    // biome-ignore lint/a11y/useSemanticElements: SVG-only story control; a native button would require foreignObject.
+    &lt;text
+        x={x}
+        role=&quot;button&quot;
+        tabIndex={0}
+        onClick={onActivate}
+        onKeyDown={event =&gt; handleControlKeyDown(event, onActivate)}
+    &gt;
+        {children}
+    &lt;/text&gt;
+);
+
+const Demo = () =&gt; {
+    const { update } = useContext(SvgAssetsContext);
+
+    const [textClassName, setTextClassName] = useState(&#39;rmg-name__en&#39;);
+
+    return (
+        &lt;g&gt;
+            &lt;g&gt;
+                &lt;StationNumber
+                    transform=&quot;translate(0,-20)&quot;
+                    lineNum=&quot;GF&quot;
+                    stnNum=&quot;22&quot;
+                    strokeColour=&quot;red&quot;
+                    classNames={{ digits: textClassName }}
+                /&gt;
+                &lt;StationNumber
+                    transform=&quot;translate(0,20)&quot;
+                    lineNum=&quot;IJ&quot;
+                    stnNum=&quot;11&quot;
+                    strokeColour=&quot;red&quot;
+                    classNames={{ digits: textClassName }}
+                /&gt;
+            &lt;/g&gt;
+
+            &lt;g fontSize={10} transform=&quot;translate(-80,80)&quot;&gt;
+                &lt;rect y={-10} height={15} width={150} fill=&quot;white&quot; /&gt;
+                &lt;SvgTextButton onActivate={() =&gt; setTextClassName(&#39;rmg-name__en&#39;)}&gt;Sans-serif&lt;/SvgTextButton&gt;
+                &lt;SvgTextButton x={50} onActivate={() =&gt; setTextClassName(&#39;rmg-name__serif&#39;)}&gt;
+                    Serif
+                &lt;/SvgTextButton&gt;
+                &lt;SvgTextButton x={80} onActivate={() =&gt; setTextClassName(&#39;rmg-name__mono&#39;)}&gt;
+                    Mono
+                &lt;/SvgTextButton&gt;
+                &lt;SvgTextButton x={115} onActivate={update}&gt;
+                    Update size
+                &lt;/SvgTextButton&gt;
+            &lt;/g&gt;
+        &lt;/g&gt;
+    );
+};
+
+const WrappedDemo = () =&gt; {
+    return (
+        &lt;SvgAssetsContextProvider&gt;
+            &lt;Demo /&gt;
+        &lt;/SvgAssetsContextProvider&gt;
+    );
+};
+
+export default {
+    title: &#39;Utils/SVG Assets Context&#39;,
+    component: WrappedDemo,
+};
+
+type Story = StoryObj&lt;typeof WrappedDemo&gt;;
+
+export const SVGAssetContextDemo: Story = {};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { StationNumber, SvgAssetsContextProvider } from '@railmapgen/svg-assets';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">SVG Asset Context Demo</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const SVGAssetContextDemo = () =&gt; &lt;WrappedDemo /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article></div>
+        </section>
+      </div>
+    
+    
+  </div>
+</main>
+</body>
+</html>  

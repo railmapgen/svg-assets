@@ -1,0 +1,3 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import"./src-jdkdOmlb.js";import{n as t,t as n}from"./intercity-icon-D6GlRW0c.js";var r,i,a;function o(){return(o=e((()=>{t(),r={title:`GZMTR/Intercity Icon`,component:n},i={args:{}},a=[`IntercityIcon`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
+    args: {},
+}`,...i.parameters?.docs?.source}}}})))()}o();export{i as IntercityIcon,a as __namedExportsOrder,r as default};

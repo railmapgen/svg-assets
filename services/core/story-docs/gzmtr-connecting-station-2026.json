@@ -1,0 +1,80 @@
+{
+  "components": {
+    "gzmtr-connecting-station-2026": {
+      "id": "gzmtr-connecting-station-2026",
+      "name": "WrappedDemo",
+      "path": "./src/gzmtr/station-icon/connecting-station-2026.stories.tsx",
+      "import": "import { ConnectingStation2026Component, SvgAssetsContextProvider } from '@railmapgen/svg-assets';\nimport { ICON_FULL_HEIGHT } from '../constants';",
+      "stories": {
+        "gzmtr-connecting-station-2026--connecting-station-2026": {
+          "id": "gzmtr-connecting-station-2026--connecting-station-2026",
+          "name": "Connecting Station 2026",
+          "snippet": "const ConnectingStation2026 = () => (\n  <WrappedDemo\n    firstStationSet=\"Taojin\"\n    secondStationSet=\"Jianshe 6th Road\"\n    firstColumns={1}\n    secondColumns={1}\n    connection={['left', 'below']}\n    distance={1.3 * ICON_FULL_HEIGHT}\n    classNames={{ digits: 'rmg-name__en' }}\n  />\n);",
+          "template": [
+            "const ConnectingStation2026 = () => (\n  <WrappedDemo",
+            {
+              "kind": "attr",
+              "arg": "firstStationSet",
+              "text": "\n    firstStationSet=\"Taojin\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "secondStationSet",
+              "text": "\n    secondStationSet=\"Jianshe 6th Road\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "firstColumns",
+              "text": "\n    firstColumns={1}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "secondColumns",
+              "text": "\n    secondColumns={1}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "connection",
+              "text": "\n    connection={['left', 'below']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "distance",
+              "text": "\n    distance={1.3 * ICON_FULL_HEIGHT}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "classNames",
+              "text": "\n    classNames={{ digits: 'rmg-name__en' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "firstStationSet",
+                "secondStationSet",
+                "firstColumns",
+                "secondColumns",
+                "connection",
+                "distance",
+                "classNames"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

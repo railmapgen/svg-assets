@@ -1,0 +1,30 @@
+{
+  "components": {
+    "gzmtr-midpoint-station": {
+      "id": "gzmtr-midpoint-station",
+      "name": "MidpointStationComponent",
+      "path": "./src/gzmtr/midpoint/midpoint-station.stories.tsx",
+      "import": "import { MidpointStationComponent } from '@railmapgen/svg-assets';",
+      "stories": {
+        "gzmtr-midpoint-station--midpoint-station": {
+          "id": "gzmtr-midpoint-station--midpoint-station",
+          "name": "Midpoint Station",
+          "snippet": "const MidpointStation = () => <MidpointStationComponent />;",
+          "template": [
+            "const MidpointStation = () => <MidpointStationComponent",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,30 @@
+{
+  "components": {
+    "mtr-disney-icon": {
+      "id": "mtr-disney-icon",
+      "path": "./src/mtr/icons/disney-icon.stories.tsx",
+      "name": "DisneyIconComponent",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DisneyIconComponent",
+        "exportName": "default",
+        "filePath": "src/mtr/icons/disney-icon.tsx",
+        "props": {},
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "SVGAttributes",
+              "DOMAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 488
+          }
+        ]
+      },
+      "argTypes": {}
+    }
+  }
+}

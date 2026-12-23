@@ -1,0 +1,81 @@
+{
+  "components": {
+    "gzmtr-line-icon": {
+      "id": "gzmtr-line-icon",
+      "name": "LineIconComponent",
+      "path": "./src/gzmtr/line-icon/line-icon.stories.tsx",
+      "import": "import { LineIconComponent } from '@railmapgen/svg-assets';\nimport { MonoColour } from '@railmapgen/rmg-palette-resources';",
+      "stories": {
+        "gzmtr-line-icon--line-icon": {
+          "id": "gzmtr-line-icon--line-icon",
+          "name": "Line Icon",
+          "snippet": "const LineIcon = () => (\n  <LineIconComponent\n    zhName=\"2号线\"\n    enName=\"Line 2\"\n    foregroundColour={MonoColour.white}\n    backgroundColour=\"#00629B\"\n    spanDigits\n    classNames={CLASSNAMES_OPTIONS.typical}\n    textProps={TEXT_PROPS_OPTIONS.empty}\n  />\n);",
+          "template": [
+            "const LineIcon = () => (\n  <LineIconComponent",
+            {
+              "kind": "attr",
+              "arg": "zhName",
+              "text": "\n    zhName=\"2号线\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "enName",
+              "text": "\n    enName=\"Line 2\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "foregroundColour",
+              "text": "\n    foregroundColour={MonoColour.white}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "backgroundColour",
+              "text": "\n    backgroundColour=\"#00629B\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "spanDigits",
+              "text": "\n    spanDigits",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "classNames",
+              "text": "\n    classNames={CLASSNAMES_OPTIONS.typical}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "textProps",
+              "text": "\n    textProps={TEXT_PROPS_OPTIONS.empty}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "zhName",
+                "enName",
+                "foregroundColour",
+                "backgroundColour",
+                "spanDigits",
+                "classNames",
+                "textProps"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `CLASSNAMES_OPTIONS`, `TEXT_PROPS_OPTIONS` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

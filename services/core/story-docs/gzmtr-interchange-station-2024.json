@@ -1,0 +1,45 @@
+{
+  "components": {
+    "gzmtr-interchange-station-2024": {
+      "id": "gzmtr-interchange-station-2024",
+      "name": "WrappedDemo",
+      "path": "./src/gzmtr/station-icon/interchange-station-2024.stories.tsx",
+      "import": "import { InterchangeStation2024Component, SvgAssetsContextProvider } from '@railmapgen/svg-assets';",
+      "stories": {
+        "gzmtr-interchange-station-2024--interchange-station-2024": {
+          "id": "gzmtr-interchange-station-2024--interchange-station-2024",
+          "name": "Interchange Station 2024",
+          "snippet": "const InterchangeStation2024 = () => (\n  <WrappedDemo stations={[]} classNames={{ digits: 'rmg-name__en' }} />\n);",
+          "template": [
+            "const InterchangeStation2024 = () => (\n  <WrappedDemo",
+            {
+              "kind": "attr",
+              "arg": "stations",
+              "text": " stations={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "classNames",
+              "text": " classNames={{ digits: 'rmg-name__en' }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "stations",
+                "classNames"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

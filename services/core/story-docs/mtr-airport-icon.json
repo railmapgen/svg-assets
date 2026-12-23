@@ -1,0 +1,38 @@
+{
+  "components": {
+    "mtr-airport-icon": {
+      "id": "mtr-airport-icon",
+      "name": "AirportIconComponent",
+      "path": "./src/mtr/icons/airport-icon.stories.tsx",
+      "import": "import { AirportIconComponent } from '@railmapgen/svg-assets';",
+      "stories": {
+        "mtr-airport-icon--airport-icon": {
+          "id": "mtr-airport-icon--airport-icon",
+          "name": "Airport Icon",
+          "snippet": "const AirportIcon = () => <AirportIconComponent fill=\"var(--rmg-black)\" />;",
+          "template": [
+            "const AirportIcon = () => <AirportIconComponent",
+            {
+              "kind": "attr",
+              "arg": "fill",
+              "text": " fill=\"var(--rmg-black)\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "fill"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

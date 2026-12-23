@@ -1,0 +1,30 @@
+{
+  "components": {
+    "gzmtr-railway-icon": {
+      "id": "gzmtr-railway-icon",
+      "path": "./src/gzmtr/icons/railway-icon.stories.tsx",
+      "name": "RailwayIconComponent",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "RailwayIconComponent",
+        "exportName": "default",
+        "filePath": "src/gzmtr/icons/railway-icon.tsx",
+        "props": {},
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "SVGAttributes",
+              "DOMAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 488
+          }
+        ]
+      },
+      "argTypes": {}
+    }
+  }
+}

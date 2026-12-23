@@ -1,0 +1,305 @@
+{
+  "components": {
+    "gzmtr-line-icon": {
+      "id": "gzmtr-line-icon",
+      "path": "./src/gzmtr/line-icon/line-icon.stories.tsx",
+      "name": "LineIconComponent",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "NamedExoticComponent",
+        "exportName": "default",
+        "filePath": "src/gzmtr/line-icon/line-icon.tsx",
+        "props": {
+          "zhName": {
+            "name": "zhName",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LineIconProps",
+              "fileName": "src/gzmtr/line-icon/line-icon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LineIconProps",
+                "fileName": "src/gzmtr/line-icon/line-icon.tsx"
+              }
+            ]
+          },
+          "enName": {
+            "name": "enName",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LineIconProps",
+              "fileName": "src/gzmtr/line-icon/line-icon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LineIconProps",
+                "fileName": "src/gzmtr/line-icon/line-icon.tsx"
+              }
+            ]
+          },
+          "foregroundColour": {
+            "name": "foregroundColour",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "MonoColour.black | MonoColour.white",
+              "value": [
+                {
+                  "value": "\"#000\""
+                },
+                {
+                  "value": "\"#fff\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LineIconProps",
+              "fileName": "src/gzmtr/line-icon/line-icon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LineIconProps",
+                "fileName": "src/gzmtr/line-icon/line-icon.tsx"
+              }
+            ]
+          },
+          "backgroundColour": {
+            "name": "backgroundColour",
+            "required": true,
+            "type": {
+              "name": "`#${string}`"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LineIconProps",
+              "fileName": "src/gzmtr/line-icon/line-icon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LineIconProps",
+                "fileName": "src/gzmtr/line-icon/line-icon.tsx"
+              }
+            ]
+          },
+          "passed": {
+            "name": "passed",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LineIconProps",
+              "fileName": "src/gzmtr/line-icon/line-icon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LineIconProps",
+                "fileName": "src/gzmtr/line-icon/line-icon.tsx"
+              }
+            ]
+          },
+          "spanDigits": {
+            "name": "spanDigits",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LineIconProps",
+              "fileName": "src/gzmtr/line-icon/line-icon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LineIconProps",
+                "fileName": "src/gzmtr/line-icon/line-icon.tsx"
+              }
+            ]
+          },
+          "classNames": {
+            "name": "classNames",
+            "required": false,
+            "type": {
+              "name": "Partial<Record<LineIconSelector, string | undefined>>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LineIconProps",
+              "fileName": "src/gzmtr/line-icon/line-icon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LineIconProps",
+                "fileName": "src/gzmtr/line-icon/line-icon.tsx"
+              }
+            ]
+          },
+          "textProps": {
+            "name": "textProps",
+            "required": false,
+            "type": {
+              "name": "Partial<Record<TextElementSelector, Omit<SVGProps<SVGTextElement>, \"className\">>>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LineIconProps",
+              "fileName": "src/gzmtr/line-icon/line-icon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LineIconProps",
+                "fileName": "src/gzmtr/line-icon/line-icon.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "SVGAttributes",
+              "DOMAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 488
+          }
+        ]
+      },
+      "argTypes": {
+        "zhName": {
+          "name": "zhName",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "enName": {
+          "name": "enName",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "foregroundColour": {
+          "name": "foregroundColour",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "MonoColour.black | MonoColour.white",
+            "name": "enum",
+            "value": [
+              "#000",
+              "#fff"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"#000\" | \"#fff\""
+            }
+          }
+        },
+        "backgroundColour": {
+          "name": "backgroundColour",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "`#${string}`"
+          },
+          "table": {
+            "type": {
+              "summary": "`#${string}`"
+            }
+          }
+        },
+        "passed": {
+          "name": "passed",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "spanDigits": {
+          "name": "spanDigits",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "classNames": {
+          "name": "classNames",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<Record<LineIconSelector, string | undefined>>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<Record<LineIconSelector, string | undefined>>"
+            }
+          }
+        },
+        "textProps": {
+          "name": "textProps",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<Record<TextElementSelector, Omit<SVGProps<SVGTextElement>, \"className\">>>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<Record<TextElementSelector, Omit<SVGProps<SVGTextElement>, \"className\">>>"
+            }
+          }
+        }
+      }
+    }
+  }
+}

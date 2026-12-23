@@ -1,0 +1,38 @@
+{
+  "components": {
+    "mtr-ngong-ping-360-icon": {
+      "id": "mtr-ngong-ping-360-icon",
+      "name": "Np360Icon",
+      "path": "./src/mtr/icons/np360-icon.stories.tsx",
+      "import": "import { Np360Icon } from '@railmapgen/svg-assets';",
+      "stories": {
+        "mtr-ngong-ping-360-icon--ngong-ping-360-icon": {
+          "id": "mtr-ngong-ping-360-icon--ngong-ping-360-icon",
+          "name": "Ngong Ping 360 Icon",
+          "snippet": "const NgongPing360Icon = () => <Np360Icon fill=\"var(--rmg-black)\" />;",
+          "template": [
+            "const NgongPing360Icon = () => <Np360Icon",
+            {
+              "kind": "attr",
+              "arg": "fill",
+              "text": " fill=\"var(--rmg-black)\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "fill"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

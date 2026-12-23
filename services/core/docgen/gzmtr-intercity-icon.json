@@ -1,0 +1,30 @@
+{
+  "components": {
+    "gzmtr-intercity-icon": {
+      "id": "gzmtr-intercity-icon",
+      "path": "./src/gzmtr/icons/intercity-icon.stories.tsx",
+      "name": "IntercityIconComponent",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "IntercityIconComponent",
+        "exportName": "default",
+        "filePath": "src/gzmtr/icons/intercity-icon.tsx",
+        "props": {},
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "SVGAttributes",
+              "DOMAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 488
+          }
+        ]
+      },
+      "argTypes": {}
+    }
+  }
+}

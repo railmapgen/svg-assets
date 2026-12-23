@@ -1,0 +1,30 @@
+{
+  "components": {
+    "mtr-hsr-icon": {
+      "id": "mtr-hsr-icon",
+      "path": "./src/mtr/icons/hsr-icon.stories.tsx",
+      "name": "HsrIconComponent",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "HsrIconComponent",
+        "exportName": "default",
+        "filePath": "src/mtr/icons/hsr-icon.tsx",
+        "props": {},
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "SVGAttributes",
+              "DOMAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 488
+          }
+        ]
+      },
+      "argTypes": {}
+    }
+  }
+}

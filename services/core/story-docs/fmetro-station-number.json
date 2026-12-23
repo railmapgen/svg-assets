@@ -1,0 +1,66 @@
+{
+  "components": {
+    "fmetro-station-number": {
+      "id": "fmetro-station-number",
+      "name": "StationNumberComponent",
+      "path": "./src/fmetro/station-icon/station-number.stories.tsx",
+      "import": "import { StationNumberComponent } from '@railmapgen/svg-assets';",
+      "stories": {
+        "fmetro-station-number--station-number": {
+          "id": "fmetro-station-number--station-number",
+          "name": "Station Number",
+          "snippet": "const StationNumber = () => (\n  <StationNumberComponent\n    lineNum=\"F2\"\n    stnNum=\"20\"\n    strokeColour=\"#F5333F\"\n    size=\"md\"\n    classNames={{ digits: 'rmg-name__en' }}\n  />\n);",
+          "template": [
+            "const StationNumber = () => (\n  <StationNumberComponent",
+            {
+              "kind": "attr",
+              "arg": "lineNum",
+              "text": "\n    lineNum=\"F2\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stnNum",
+              "text": "\n    stnNum=\"20\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "strokeColour",
+              "text": "\n    strokeColour=\"#F5333F\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "classNames",
+              "text": "\n    classNames={{ digits: 'rmg-name__en' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lineNum",
+                "stnNum",
+                "strokeColour",
+                "size",
+                "classNames"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

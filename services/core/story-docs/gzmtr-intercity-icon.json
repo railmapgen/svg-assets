@@ -1,0 +1,30 @@
+{
+  "components": {
+    "gzmtr-intercity-icon": {
+      "id": "gzmtr-intercity-icon",
+      "name": "IntercityIconComponent",
+      "path": "./src/gzmtr/icons/intercity-icon.stories.tsx",
+      "import": "import { IntercityIconComponent } from '@railmapgen/svg-assets';",
+      "stories": {
+        "gzmtr-intercity-icon--intercity-icon": {
+          "id": "gzmtr-intercity-icon--intercity-icon",
+          "name": "Intercity Icon",
+          "snippet": "const IntercityIcon = () => <IntercityIconComponent />;",
+          "template": [
+            "const IntercityIcon = () => <IntercityIconComponent",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
