@@ -10,16 +10,25 @@ type TextElementSelector = 'digits' | 'zh' | 'en';
 type LineIconSelector = 'wrapper' | TextElementSelector;
 
 export interface LineIconProps extends SVGProps<SVGGElement> {
+    /** Chinese line name; used to select the badge layout. */
     zhName: string;
+    /** English line name shown beneath the Chinese name. */
     enName: string;
+    /** Colour used for the line-name text. */
     foregroundColour: MonoColour;
+    /** Badge background colour. */
     backgroundColour: ColourHex;
+    /** Renders the badge text in the passed/greyed-out style. */
     passed?: boolean;
+    /** Spans the leading digits across the badge for supported line-name layouts. */
     spanDigits?: boolean;
+    /** Class names for the outer group, digits, Chinese name, and English name. */
     classNames?: Partial<Record<LineIconSelector, SVGProps<SVGGElement>['className']>>;
+    /** SVG text props for the digits, Chinese name, and English name, respectively. */
     textProps?: Partial<Record<TextElementSelector, Omit<SVGProps<SVGTextElement>, 'className'>>>;
 }
 
+/** Renders a GZMTR line badge, selecting a number, span, or text layout from the supplied names. Accepts SVG `<g>` props and a group ref. */
 export default memo(
     forwardRef<SVGGElement, LineIconProps>(function LineIcon(props, ref) {
         const { zhName, enName, spanDigits } = props;

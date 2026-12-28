@@ -1,6 +1,7 @@
 import type { SVGProps } from 'react';
 import { NAVY } from '../constants';
 
+/** Renders the MTR high-speed rail pictogram. Accepts native SVG props; `width`, `height`, `fill`, and accessibility attributes can override the defaults. */
 export default function HsrIcon(props: SVGProps<SVGSVGElement>) {
     return (
         <svg

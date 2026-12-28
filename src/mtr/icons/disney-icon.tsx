@@ -1,6 +1,7 @@
 import type { SVGProps } from 'react';
 import { NAVY } from '../constants';
 
+/** Renders the MTR Disneyland Resort pictogram. Accepts native SVG props; `width`, `height`, `fill`, and accessibility attributes can override the defaults. */
 export default function DisneyIcon(props: SVGProps<SVGSVGElement>) {
     return (
         <svg

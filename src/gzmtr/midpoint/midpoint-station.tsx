@@ -1,11 +1,15 @@
 import { forwardRef, type SVGProps } from 'react';
 import MidpointIcon from './midpoint-icon';
 
+/** Props for the GZMTR midpoint-station icon and label. */
 type MidpointStationProps = {
+    /** Flips the icon horizontally to face clockwise. */
     clockwise?: boolean;
+    /** Alignment origin: the text (default) or the station circle. */
     anchorAt?: 'text' | 'circle';
 } & SVGProps<SVGGElement>;
 
+/** Renders the GZMTR midpoint-station symbol and bilingual label. Accepts SVG `<g>` props and a group ref. */
 export default forwardRef<SVGGElement, MidpointStationProps>(function MidpointStation(
     { clockwise, anchorAt = 'text', ...props },
     ref

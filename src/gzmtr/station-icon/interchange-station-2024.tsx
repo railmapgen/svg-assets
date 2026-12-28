@@ -52,30 +52,45 @@ export const getTranslates = (size: number, columns: number, topHeavy?: boolean)
 };
 
 interface StationProps {
+    /** Badge design to render; defaults to the GZMTR design. */
     style?: 'gzmtr' | 'fmetro';
+    /** Optional line number shown on the left side of this badge. */
     lineNum?: string;
+    /** Optional station number shown on the right side of this badge. */
     stnNum?: string;
+    /** Outline colour for this station badge. */
     strokeColour: string;
 }
 
+/** Ref methods and rendered elements exposed by {@link InterchangeStation2024}. */
 export type InterchangeStation2024Handle = {
+    /** The outer SVG group element, if mounted. */
     target: SVGGElement | null;
+    /** SVG group elements for the individual station-number badges. */
     children: (SVGGElement | null)[];
+    /** Station-centre coordinates in the interchange's unanchored layout. */
     getCoordinates: () => Coordinates[];
+    /** Bounding box adjusted to include the outer border and optional OSI link. */
     getCorrectedBBox: () => SVGRect;
+    /** Translation applied to the group to position the selected anchor station at the origin. */
     getTranslate: () => Coordinates;
 };
 
+/** Props for arranging station badges in a grid, with optional anchoring and OSI link. */
 export interface InterchangeStation2024Props extends SVGProps<SVGGElement> {
+    /** Station badges, rendered in array order. Each entry requires a `strokeColour`. */
     stations: StationProps[];
+    /** Class names shared by the individual station-number badges. */
     classNames?: GenericStationNumberProps['classNames'];
+    /** SVG text props shared by the line and station numbers. */
     textProps?: GenericStationNumberProps['textProps'];
+    /** Maximum number of columns; defaults to `2` and is capped at the station count. */
     columns?: number;
-    // Default is pyramid. If bottomHeavy === true, it's reverse pyramid style.
+    /** For an incomplete final row, places the shorter row at the bottom when true and at the top otherwise. */
     topHeavy?: boolean;
-    // Index of station as anchor (from 0)
+    /** Zero-based station index to place at the origin. An out-of-range index is ignored. */
     anchorAt?: number;
-    // isOSI only takes effect if stations.length === 2 and columns === 1
+    /** Adds an OSI link on this side; only applies to exactly two stations with `columns={1}`. */
     osiPosition?: Position;
 }
 
@@ -280,6 +295,7 @@ export const InterchangeStation2024Composition = forwardRef<
     });
 });
 
+/** Arranges GZMTR and/or FMetro station badges into a bordered interchange layout. */
 export default forwardRef<InterchangeStation2024Handle, InterchangeStation2024Props>(function InterchangeStation2024(
     { stations, classNames, textProps, columns = 2, topHeavy, anchorAt, osiPosition, children, ...others },
     ref

@@ -1,5 +1,6 @@
 import type { SVGProps } from 'react';
 
+/** Renders the GZMTR airport pictogram. Accepts native SVG props; `width`, `height`, and accessibility attributes can override the defaults. */
 export default function AirportIcon(props: SVGProps<SVGSVGElement>) {
     return (
         <svg

@@ -6,6 +6,7 @@ const style1: SVGProps<SVGLineElement> = {
     strokeMiterlimit: 10,
 };
 
+/** Renders the GZMTR railway pictogram. Accepts native SVG props; `width`, `height`, and accessibility attributes can override the defaults. */
 export default function RailwayIcon(props: SVGProps<SVGSVGElement>) {
     return (
         <svg

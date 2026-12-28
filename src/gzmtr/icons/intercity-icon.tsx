@@ -13,6 +13,7 @@ const style2: SVGProps<SVGLineElement> = {
     strokeMiterlimit: 10,
 };
 
+/** Renders the GZMTR intercity-rail pictogram. Accepts native SVG props; `width`, `height`, and accessibility attributes can override the defaults. */
 export default function IntercityIcon(props: SVGProps<SVGSVGElement>) {
     return (
         <svg

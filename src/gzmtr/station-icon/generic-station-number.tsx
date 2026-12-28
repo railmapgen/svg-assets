@@ -13,23 +13,33 @@ interface StationIconProps extends SVGProps<SVGPathElement> {
 
 type StationNumberSelector = 'wrapper' | 'digits';
 
+/** Props shared by the FMetro and GZMTR station-number components. */
 export interface GenericStationNumberProps extends SVGProps<SVGGElement> {
+    /** Internal station-shape component. Supplied by the public system-specific wrappers. */
     Icon: ExoticComponent<StationIconProps>;
+    /** Optional line number shown on the left side of the badge. */
     lineNum?: string;
+    /** Optional station number shown on the right side of the badge. */
     stnNum?: string;
+    /** Station outline colour. Required even when rendering a filled badge. */
     strokeColour: string;
+    /** Renders the badge as passed (greyed out). */
     passed?: boolean;
+    /** Badge scale: `sm` is 0.7×, `md` (default) is 1×, and `lg` is 1.6×. */
     size?: 'sm' | 'md' | 'lg';
+    /** Class names for the outer group and number text. */
     classNames?: Partial<Record<StationNumberSelector, SVGProps<SVGGElement>['className']>>;
+    /** SVG text props applied to both line and station number elements. */
     textProps?: Omit<SVGProps<SVGTextElement>, 'className'>;
-    // For RMG
+    /** Uses the thicker border style used by Rail Map Generator. */
     bolderBorder?: boolean;
-    // For RMG Guangzhou Line 11
+    /** Keeps the station colour on the border when `passed` is true. */
     alwaysShowColouredBorder?: boolean;
-    // Use same scale in line and station numbers. (Guangfo Line in RMG)
+    /** Matches the line-number scale to the station-number scale when both fit within two characters. */
     useSameScale?: boolean;
 }
 
+/** Renders a system-specific station badge with optional line and station numbers. Accepts SVG `<g>` props and a ref to the outer group. */
 export default forwardRef<SVGGElement, GenericStationNumberProps>(function GenericStationNumber(props, ref) {
     const {
         Icon,

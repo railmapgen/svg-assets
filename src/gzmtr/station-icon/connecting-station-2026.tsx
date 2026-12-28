@@ -16,13 +16,21 @@ type StationSet = InterchangeStation2024Props['stations'];
 type Connection = [Position, 'above' | 'below'];
 
 export interface ConnectingStation2026Props extends Omit<SVGProps<SVGGElement>, 'ref'> {
+    /** The two station groups to connect, in first-set/second-set order. */
     stations: [StationSet, StationSet];
+    /** Connector placement: horizontal side (`left` or `right`), then second-set position (`above` or `below`). */
     connection: Connection;
+    /** Extra gap between the connected station-group outlines. Defaults to the full station-icon height. */
     distance?: number;
+    /** Maximum number of columns in each set. Defaults to `[2, 2]`. */
     columns?: [number, number];
+    /** Whether each set's shorter row is at the top. Defaults to `[false, false]`. */
     topHeavy?: [boolean, boolean];
+    /** Index of the anchor station in the first set; positions that station at the origin. Defaults to no anchoring. */
     anchorAt?: number;
+    /** Shared CSS class names for the nested station-number badges. */
     classNames?: InterchangeStation2024Props['classNames'];
+    /** Shared SVG text props for the nested station-number labels. */
     textProps?: InterchangeStation2024Props['textProps'];
 }
 
@@ -37,7 +45,9 @@ interface Layout {
 }
 
 export interface ConnectingStation2026Handle {
+    /** Returns station-centre coordinates for each set, after the compound layout is applied. */
     getCoordinates: () => [Coordinates[], Coordinates[]];
+    /** Returns the corrected bounding box for each set, including its outline. */
     getCorrectedBBox: () => [SVGRect, SVGRect];
 }
 
@@ -76,6 +86,7 @@ const getEnclosingLinkPath = (
     return `M${x},${startY} h${horizontalDirection * insetX} v${verticalDirection * insetY} h${horizontalDirection * (BRIDGE_DX - insetX + radius)} a${radius},${radius} ${arcRotation} 0 ${sweepFlag} ${-horizontalDirection * radius},${verticalDirection * radius} V${endY} h${-horizontalDirection * insetX} v${-verticalDirection * insetY} h${-horizontalDirection * (BRIDGE_DX - insetX + radius)} a${radius},${radius} ${arcRotation} 0 ${sweepFlag} ${horizontalDirection * radius},${-verticalDirection * radius}Z`;
 };
 
+/** Connects two interchange-station layouts with an enclosing link. The ref exposes coordinates and corrected bounds for both sets. */
 const ConnectingStation2026 = forwardRef<ConnectingStation2026Handle, ConnectingStation2026Props>(
     function ConnectingStation2026(
         {
