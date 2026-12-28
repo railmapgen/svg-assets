@@ -1,0 +1,3 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import"./src-jdkdOmlb.js";import{n as e,t}from"./airport-icon-Cd-5Jm06.js";var r,i,a;function o(){return(o=n((()=>{e(),r={title:`GZMTR/Airport Icon`,component:t},i={args:{}},a=[`AirportIcon`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
+    args: {},
+}`,...i.parameters?.docs?.source}}}})))()}o();export{i as AirportIcon,a as __namedExportsOrder,r as default};

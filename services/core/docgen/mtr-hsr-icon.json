@@ -4,6 +4,7 @@
       "id": "mtr-hsr-icon",
       "path": "./src/mtr/icons/hsr-icon.stories.tsx",
       "name": "HsrIconComponent",
+      "description": "Renders the MTR high-speed rail pictogram. Accepts native SVG props; `width`, `height`, `fill`, and accessibility attributes can override the defaults.",
       "jsDocTags": {},
       "reactComponentMeta": {
         "displayName": "HsrIconComponent",

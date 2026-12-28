@@ -4,6 +4,7 @@
       "id": "mtr-ngong-ping-360-icon",
       "path": "./src/mtr/icons/np360-icon.stories.tsx",
       "name": "Np360Icon",
+      "description": "Renders the MTR Ngong Ping 360 pictogram. Accepts native SVG props; `width`, `height`, `fill`, and accessibility attributes can override the defaults.",
       "jsDocTags": {},
       "reactComponentMeta": {
         "displayName": "Np360Icon",

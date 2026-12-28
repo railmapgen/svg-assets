@@ -4,6 +4,7 @@
       "id": "gzmtr-midpoint-station",
       "path": "./src/gzmtr/midpoint/midpoint-station.stories.tsx",
       "name": "MidpointStationComponent",
+      "description": "Renders the GZMTR midpoint-station symbol and bilingual label. Accepts SVG `<g>` props and a group ref.",
       "jsDocTags": {},
       "reactComponentMeta": {
         "displayName": "ForwardRefExoticComponent",
@@ -16,7 +17,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "",
+            "description": "Flips the icon horizontally to face clockwise.",
             "defaultValue": null,
             "parent": {
               "name": "MidpointStationProps",
@@ -44,7 +45,7 @@
                 }
               ]
             },
-            "description": "",
+            "description": "Alignment origin: the text (default) or the station circle.",
             "defaultValue": null,
             "parent": {
               "name": "MidpointStationProps",
@@ -75,7 +76,7 @@
       "argTypes": {
         "clockwise": {
           "name": "clockwise",
-          "description": "",
+          "description": "Flips the icon horizontally to face clockwise.",
           "type": {
             "required": false,
             "name": "boolean"
@@ -88,7 +89,7 @@
         },
         "anchorAt": {
           "name": "anchorAt",
-          "description": "",
+          "description": "Alignment origin: the text (default) or the station circle.",
           "type": {
             "required": false,
             "raw": "\"text\" | \"circle\"",

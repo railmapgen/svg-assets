@@ -4,6 +4,7 @@
     "fmetro-station-number": {
       "id": "fmetro-station-number",
       "name": "StationNumberComponent",
+      "description": "Renders an FMetro station badge with optional line and station numbers. Accepts SVG `<g>` props and a ref to the outer group.",
       "docgen": {
         "$ref": "../services/core/docgen/fmetro-station-number.json#/components/fmetro-station-number"
       },
@@ -14,6 +15,7 @@
     "gzmtr-airport-icon": {
       "id": "gzmtr-airport-icon",
       "name": "AirportIconComponent",
+      "description": "Renders the GZMTR airport pictogram. Accepts native SVG props; `width`, `height`, and accessibility attributes can override the defaults.",
       "docgen": {
         "$ref": "../services/core/docgen/gzmtr-airport-icon.json#/components/gzmtr-airport-icon"
       },
@@ -24,6 +26,7 @@
     "gzmtr-intercity-icon": {
       "id": "gzmtr-intercity-icon",
       "name": "IntercityIconComponent",
+      "description": "Renders the GZMTR intercity-rail pictogram. Accepts native SVG props; `width`, `height`, and accessibility attributes can override the defaults.",
       "docgen": {
         "$ref": "../services/core/docgen/gzmtr-intercity-icon.json#/components/gzmtr-intercity-icon"
       },
@@ -34,6 +37,7 @@
     "gzmtr-railway-icon": {
       "id": "gzmtr-railway-icon",
       "name": "RailwayIconComponent",
+      "description": "Renders the GZMTR railway pictogram. Accepts native SVG props; `width`, `height`, and accessibility attributes can override the defaults.",
       "docgen": {
         "$ref": "../services/core/docgen/gzmtr-railway-icon.json#/components/gzmtr-railway-icon"
       },
@@ -44,6 +48,7 @@
     "gzmtr-line-icon": {
       "id": "gzmtr-line-icon",
       "name": "LineIconComponent",
+      "description": "Renders a GZMTR line badge, selecting a number, span, or text layout from the supplied names. Accepts SVG `<g>` props and a group ref.",
       "docgen": {
         "$ref": "../services/core/docgen/gzmtr-line-icon.json#/components/gzmtr-line-icon"
       },
@@ -54,6 +59,7 @@
     "gzmtr-midpoint-station": {
       "id": "gzmtr-midpoint-station",
       "name": "MidpointStationComponent",
+      "description": "Renders the GZMTR midpoint-station symbol and bilingual label. Accepts SVG `<g>` props and a group ref.",
       "docgen": {
         "$ref": "../services/core/docgen/gzmtr-midpoint-station.json#/components/gzmtr-midpoint-station"
       },
@@ -84,6 +90,7 @@
     "gzmtr-station-number": {
       "id": "gzmtr-station-number",
       "name": "StationNumberComponent",
+      "description": "Renders a GZMTR station badge with optional line and station numbers. Accepts SVG `<g>` props and a ref to the outer group.",
       "docgen": {
         "$ref": "../services/core/docgen/gzmtr-station-number.json#/components/gzmtr-station-number"
       },
@@ -94,6 +101,7 @@
     "mtr-airport-icon": {
       "id": "mtr-airport-icon",
       "name": "AirportIconComponent",
+      "description": "Renders the MTR airport pictogram. Accepts native SVG props; `width`, `height`, `fill`, and accessibility attributes can override the defaults.",
       "docgen": {
         "$ref": "../services/core/docgen/mtr-airport-icon.json#/components/mtr-airport-icon"
       },
@@ -104,6 +112,7 @@
     "mtr-disney-icon": {
       "id": "mtr-disney-icon",
       "name": "DisneyIconComponent",
+      "description": "Renders the MTR Disneyland Resort pictogram. Accepts native SVG props; `width`, `height`, `fill`, and accessibility attributes can override the defaults.",
       "docgen": {
         "$ref": "../services/core/docgen/mtr-disney-icon.json#/components/mtr-disney-icon"
       },
@@ -114,6 +123,7 @@
     "mtr-hsr-icon": {
       "id": "mtr-hsr-icon",
       "name": "HsrIconComponent",
+      "description": "Renders the MTR high-speed rail pictogram. Accepts native SVG props; `width`, `height`, `fill`, and accessibility attributes can override the defaults.",
       "docgen": {
         "$ref": "../services/core/docgen/mtr-hsr-icon.json#/components/mtr-hsr-icon"
       },
@@ -124,6 +134,7 @@
     "mtr-ngong-ping-360-icon": {
       "id": "mtr-ngong-ping-360-icon",
       "name": "Np360Icon",
+      "description": "Renders the MTR Ngong Ping 360 pictogram. Accepts native SVG props; `width`, `height`, `fill`, and accessibility attributes can override the defaults.",
       "docgen": {
         "$ref": "../services/core/docgen/mtr-ngong-ping-360-icon.json#/components/mtr-ngong-ping-360-icon"
       },

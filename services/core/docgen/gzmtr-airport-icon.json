@@ -4,6 +4,7 @@
       "id": "gzmtr-airport-icon",
       "path": "./src/gzmtr/icons/airport-icon.stories.tsx",
       "name": "AirportIconComponent",
+      "description": "Renders the GZMTR airport pictogram. Accepts native SVG props; `width`, `height`, and accessibility attributes can override the defaults.",
       "jsDocTags": {},
       "reactComponentMeta": {
         "displayName": "AirportIconComponent",

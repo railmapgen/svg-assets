@@ -4,6 +4,7 @@
       "id": "gzmtr-station-number",
       "path": "./src/gzmtr/station-icon/station-number.stories.tsx",
       "name": "StationNumberComponent",
+      "description": "Renders a GZMTR station badge with optional line and station numbers. Accepts SVG `<g>` props and a ref to the outer group.",
       "jsDocTags": {},
       "reactComponentMeta": {
         "displayName": "ForwardRefExoticComponent",
@@ -16,7 +17,7 @@
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "Optional line number shown on the left side of the badge.",
             "defaultValue": null,
             "parent": {
               "name": "GenericStationNumberProps",
@@ -35,7 +36,7 @@
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "Optional station number shown on the right side of the badge.",
             "defaultValue": null,
             "parent": {
               "name": "GenericStationNumberProps",
@@ -54,7 +55,7 @@
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "Station outline colour. Required even when rendering a filled badge.",
             "defaultValue": null,
             "parent": {
               "name": "GenericStationNumberProps",
@@ -73,7 +74,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "",
+            "description": "Renders the badge as passed (greyed out).",
             "defaultValue": null,
             "parent": {
               "name": "GenericStationNumberProps",
@@ -104,7 +105,7 @@
                 }
               ]
             },
-            "description": "",
+            "description": "Badge scale: `sm` is 0.7×, `md` (default) is 1×, and `lg` is 1.6×.",
             "defaultValue": null,
             "parent": {
               "name": "GenericStationNumberProps",
@@ -123,7 +124,7 @@
             "type": {
               "name": "Partial<Record<StationNumberSelector, string | undefined>>"
             },
-            "description": "",
+            "description": "Class names for the outer group and number text.",
             "defaultValue": null,
             "parent": {
               "name": "GenericStationNumberProps",
@@ -142,7 +143,7 @@
             "type": {
               "name": "Omit<SVGProps<SVGTextElement>, \"className\">"
             },
-            "description": "",
+            "description": "SVG text props applied to both line and station number elements.",
             "defaultValue": null,
             "parent": {
               "name": "GenericStationNumberProps",
@@ -161,7 +162,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "",
+            "description": "Uses the thicker border style used by Rail Map Generator.",
             "defaultValue": null,
             "parent": {
               "name": "GenericStationNumberProps",
@@ -180,7 +181,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "",
+            "description": "Keeps the station colour on the border when `passed` is true.",
             "defaultValue": null,
             "parent": {
               "name": "GenericStationNumberProps",
@@ -199,7 +200,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "",
+            "description": "Matches the line-number scale to the station-number scale when both fit within two characters.",
             "defaultValue": null,
             "parent": {
               "name": "GenericStationNumberProps",
@@ -230,7 +231,7 @@
       "argTypes": {
         "lineNum": {
           "name": "lineNum",
-          "description": "",
+          "description": "Optional line number shown on the left side of the badge.",
           "type": {
             "required": false,
             "name": "string"
@@ -243,7 +244,7 @@
         },
         "stnNum": {
           "name": "stnNum",
-          "description": "",
+          "description": "Optional station number shown on the right side of the badge.",
           "type": {
             "required": false,
             "name": "string"
@@ -256,7 +257,7 @@
         },
         "strokeColour": {
           "name": "strokeColour",
-          "description": "",
+          "description": "Station outline colour. Required even when rendering a filled badge.",
           "type": {
             "required": true,
             "name": "string"
@@ -269,7 +270,7 @@
         },
         "passed": {
           "name": "passed",
-          "description": "",
+          "description": "Renders the badge as passed (greyed out).",
           "type": {
             "required": false,
             "name": "boolean"
@@ -282,7 +283,7 @@
         },
         "size": {
           "name": "size",
-          "description": "",
+          "description": "Badge scale: `sm` is 0.7×, `md` (default) is 1×, and `lg` is 1.6×.",
           "type": {
             "required": false,
             "raw": "\"sm\" | \"md\" | \"lg\"",
@@ -301,7 +302,7 @@
         },
         "classNames": {
           "name": "classNames",
-          "description": "",
+          "description": "Class names for the outer group and number text.",
           "type": {
             "required": false,
             "name": "other",
@@ -315,7 +316,7 @@
         },
         "textProps": {
           "name": "textProps",
-          "description": "",
+          "description": "SVG text props applied to both line and station number elements.",
           "type": {
             "required": false,
             "name": "other",
@@ -329,7 +330,7 @@
         },
         "bolderBorder": {
           "name": "bolderBorder",
-          "description": "",
+          "description": "Uses the thicker border style used by Rail Map Generator.",
           "type": {
             "required": false,
             "name": "boolean"
@@ -342,7 +343,7 @@
         },
         "alwaysShowColouredBorder": {
           "name": "alwaysShowColouredBorder",
-          "description": "",
+          "description": "Keeps the station colour on the border when `passed` is true.",
           "type": {
             "required": false,
             "name": "boolean"
@@ -355,7 +356,7 @@
         },
         "useSameScale": {
           "name": "useSameScale",
-          "description": "",
+          "description": "Matches the line-number scale to the station-number scale when both fit within two characters.",
           "type": {
             "required": false,
             "name": "boolean"

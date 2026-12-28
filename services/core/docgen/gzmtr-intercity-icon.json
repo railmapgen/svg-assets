@@ -4,6 +4,7 @@
       "id": "gzmtr-intercity-icon",
       "path": "./src/gzmtr/icons/intercity-icon.stories.tsx",
       "name": "IntercityIconComponent",
+      "description": "Renders the GZMTR intercity-rail pictogram. Accepts native SVG props; `width`, `height`, and accessibility attributes can override the defaults.",
       "jsDocTags": {},
       "reactComponentMeta": {
         "displayName": "IntercityIconComponent",

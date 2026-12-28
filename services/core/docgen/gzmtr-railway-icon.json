@@ -4,6 +4,7 @@
       "id": "gzmtr-railway-icon",
       "path": "./src/gzmtr/icons/railway-icon.stories.tsx",
       "name": "RailwayIconComponent",
+      "description": "Renders the GZMTR railway pictogram. Accepts native SVG props; `width`, `height`, and accessibility attributes can override the defaults.",
       "jsDocTags": {},
       "reactComponentMeta": {
         "displayName": "RailwayIconComponent",

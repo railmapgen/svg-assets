@@ -4,6 +4,7 @@
       "id": "mtr-disney-icon",
       "path": "./src/mtr/icons/disney-icon.stories.tsx",
       "name": "DisneyIconComponent",
+      "description": "Renders the MTR Disneyland Resort pictogram. Accepts native SVG props; `width`, `height`, `fill`, and accessibility attributes can override the defaults.",
       "jsDocTags": {},
       "reactComponentMeta": {
         "displayName": "DisneyIconComponent",

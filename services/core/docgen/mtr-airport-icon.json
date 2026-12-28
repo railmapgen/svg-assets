@@ -4,6 +4,7 @@
       "id": "mtr-airport-icon",
       "path": "./src/mtr/icons/airport-icon.stories.tsx",
       "name": "AirportIconComponent",
+      "description": "Renders the MTR airport pictogram. Accepts native SVG props; `width`, `height`, `fill`, and accessibility attributes can override the defaults.",
       "jsDocTags": {},
       "reactComponentMeta": {
         "displayName": "AirportIconComponent",
