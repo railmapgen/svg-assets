@@ -1,5 +1,8 @@
-export const DEFAULT_BOX_WIDTH = 45;
-export const MAX_TEXT_WIDTH = DEFAULT_BOX_WIDTH - 3;
+/** Default width of a GZMTR line-icon background box, in SVG units. */
+export const DEFAULT_LINE_ICON_BOX_WIDTH = 45;
+/** Default height of a GZMTR line-icon background box, in SVG units. */
+export const DEFAULT_LINE_ICON_BOX_HEIGHT = 24;
+export const MAX_TEXT_WIDTH = DEFAULT_LINE_ICON_BOX_WIDTH - 3;
 
 export const getCommonStarts = (zhName: string, enName: string) => {
     const matches = [zhName, enName].map(text => text.match(/^(\w+).*$/));

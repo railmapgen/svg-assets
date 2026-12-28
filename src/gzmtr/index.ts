@@ -14,6 +14,8 @@ import InterchangeStation2024, {
 } from './station-icon/interchange-station-2024';
 import StationNumber from './station-icon/station-number';
 
+export { DEFAULT_LINE_ICON_BOX_HEIGHT, DEFAULT_LINE_ICON_BOX_WIDTH } from './line-icon/utils';
+
 export {
     AirportIcon,
     ConnectingStation2026,
