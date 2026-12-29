@@ -45,6 +45,17 @@
         "$ref": "../services/core/story-docs/gzmtr-railway-icon.json#/components/gzmtr-railway-icon"
       }
     },
+    "gzmtr-guangdong-intercity-line-icon": {
+      "id": "gzmtr-guangdong-intercity-line-icon",
+      "name": "GuangdongIntercityLineIconComponent",
+      "description": "Renders the Guangdong Intercity line badge: the intercity pictogram beside\nfixed \"城际 / Intercity\" text, in the same box as a GZMTR LineIcon.\nAccepts SVG `<g>` props and a group ref.",
+      "docgen": {
+        "$ref": "../services/core/docgen/gzmtr-guangdong-intercity-line-icon.json#/components/gzmtr-guangdong-intercity-line-icon"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/gzmtr-guangdong-intercity-line-icon.json#/components/gzmtr-guangdong-intercity-line-icon"
+      }
+    },
     "gzmtr-line-icon": {
       "id": "gzmtr-line-icon",
       "name": "LineIconComponent",

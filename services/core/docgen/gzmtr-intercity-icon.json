@@ -10,7 +10,50 @@
         "displayName": "IntercityIconComponent",
         "exportName": "default",
         "filePath": "src/gzmtr/icons/intercity-icon.tsx",
-        "props": {},
+        "props": {
+          "foregroundColour": {
+            "name": "foregroundColour",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Colour used for the pictogram strokes. Defaults to black.",
+            "defaultValue": {
+              "value": "'#000000'"
+            },
+            "parent": {
+              "name": "IntercityIconProps",
+              "fileName": "src/gzmtr/icons/intercity-icon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "IntercityIconProps",
+                "fileName": "src/gzmtr/icons/intercity-icon.tsx"
+              }
+            ]
+          },
+          "backgroundColour": {
+            "name": "backgroundColour",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Colour used for the pictogram tile fill. Defaults to white.",
+            "defaultValue": {
+              "value": "'#FFFFFF'"
+            },
+            "parent": {
+              "name": "IntercityIconProps",
+              "fileName": "src/gzmtr/icons/intercity-icon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "IntercityIconProps",
+                "fileName": "src/gzmtr/icons/intercity-icon.tsx"
+              }
+            ]
+          }
+        },
         "hiddenProps": [
           {
             "fileName": "node_modules/@types/react/index.d.ts",
@@ -25,7 +68,40 @@
           }
         ]
       },
-      "argTypes": {}
+      "argTypes": {
+        "foregroundColour": {
+          "name": "foregroundColour",
+          "description": "Colour used for the pictogram strokes. Defaults to black.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'#000000'"
+            }
+          }
+        },
+        "backgroundColour": {
+          "name": "backgroundColour",
+          "description": "Colour used for the pictogram tile fill. Defaults to white.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'#FFFFFF'"
+            }
+          }
+        }
+      }
     }
   }
 }

@@ -1,0 +1,210 @@
+{
+  "components": {
+    "gzmtr-guangdong-intercity-line-icon": {
+      "id": "gzmtr-guangdong-intercity-line-icon",
+      "path": "./src/gzmtr/line-icon/guangdong-intercity-line-icon.stories.tsx",
+      "name": "GuangdongIntercityLineIconComponent",
+      "description": "Renders the Guangdong Intercity line badge: the intercity pictogram beside\nfixed \"城际 / Intercity\" text, in the same box as a GZMTR LineIcon.\nAccepts SVG `<g>` props and a group ref.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "NamedExoticComponent",
+        "exportName": "default",
+        "filePath": "src/gzmtr/line-icon/guangdong-intercity-line-icon.tsx",
+        "props": {
+          "foregroundColour": {
+            "name": "foregroundColour",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "MonoColour.black | MonoColour.white",
+              "value": [
+                {
+                  "value": "\"#000\""
+                },
+                {
+                  "value": "\"#fff\""
+                }
+              ]
+            },
+            "description": "Colour used for the icon strokes and line-name text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GuangdongIntercityLineIconProps",
+              "fileName": "src/gzmtr/line-icon/guangdong-intercity-line-icon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GuangdongIntercityLineIconProps",
+                "fileName": "src/gzmtr/line-icon/guangdong-intercity-line-icon.tsx"
+              }
+            ]
+          },
+          "backgroundColour": {
+            "name": "backgroundColour",
+            "required": true,
+            "type": {
+              "name": "`#${string}`"
+            },
+            "description": "Badge background colour.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GuangdongIntercityLineIconProps",
+              "fileName": "src/gzmtr/line-icon/guangdong-intercity-line-icon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GuangdongIntercityLineIconProps",
+                "fileName": "src/gzmtr/line-icon/guangdong-intercity-line-icon.tsx"
+              }
+            ]
+          },
+          "passed": {
+            "name": "passed",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Renders the badge in the passed/greyed-out style.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GuangdongIntercityLineIconProps",
+              "fileName": "src/gzmtr/line-icon/guangdong-intercity-line-icon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GuangdongIntercityLineIconProps",
+                "fileName": "src/gzmtr/line-icon/guangdong-intercity-line-icon.tsx"
+              }
+            ]
+          },
+          "classNames": {
+            "name": "classNames",
+            "required": false,
+            "type": {
+              "name": "Partial<Record<\"wrapper\" | TextElementSelector, string | undefined>>"
+            },
+            "description": "Class names for the outer group, Chinese name, and English name.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GuangdongIntercityLineIconProps",
+              "fileName": "src/gzmtr/line-icon/guangdong-intercity-line-icon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GuangdongIntercityLineIconProps",
+                "fileName": "src/gzmtr/line-icon/guangdong-intercity-line-icon.tsx"
+              }
+            ]
+          },
+          "textProps": {
+            "name": "textProps",
+            "required": false,
+            "type": {
+              "name": "Partial<Record<TextElementSelector, Omit<SVGProps<SVGTextElement>, \"className\">>>"
+            },
+            "description": "SVG text props for the Chinese and English names, respectively.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GuangdongIntercityLineIconProps",
+              "fileName": "src/gzmtr/line-icon/guangdong-intercity-line-icon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GuangdongIntercityLineIconProps",
+                "fileName": "src/gzmtr/line-icon/guangdong-intercity-line-icon.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "SVGAttributes",
+              "DOMAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 488
+          }
+        ]
+      },
+      "argTypes": {
+        "foregroundColour": {
+          "name": "foregroundColour",
+          "description": "Colour used for the icon strokes and line-name text.",
+          "type": {
+            "required": true,
+            "raw": "MonoColour.black | MonoColour.white",
+            "name": "enum",
+            "value": [
+              "#000",
+              "#fff"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"#000\" | \"#fff\""
+            }
+          }
+        },
+        "backgroundColour": {
+          "name": "backgroundColour",
+          "description": "Badge background colour.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "`#${string}`"
+          },
+          "table": {
+            "type": {
+              "summary": "`#${string}`"
+            }
+          }
+        },
+        "passed": {
+          "name": "passed",
+          "description": "Renders the badge in the passed/greyed-out style.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "classNames": {
+          "name": "classNames",
+          "description": "Class names for the outer group, Chinese name, and English name.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<Record<\"wrapper\" | TextElementSelector, string | undefined>>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<Record<\"wrapper\" | TextElementSelector, string | undefined>>"
+            }
+          }
+        },
+        "textProps": {
+          "name": "textProps",
+          "description": "SVG text props for the Chinese and English names, respectively.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<Record<TextElementSelector, Omit<SVGProps<SVGTextElement>, \"className\">>>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<Record<TextElementSelector, Omit<SVGProps<SVGTextElement>, \"className\">>>"
+            }
+          }
+        }
+      }
+    }
+  }
+}

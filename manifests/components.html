@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">3/14 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">3/14 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">7/14 without API description</a><span class="filter-pill ok" aria-disabled="true">14 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">2/14 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">3/15 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">3/15 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">6/15 without API description</a><span class="filter-pill ok" aria-disabled="true">15 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">2/15 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -836,6 +836,120 @@
   </div>
 </article>
 <article
+  id="gzmtr-guangdong-intercity-line-icon"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="GuangdongIntercityLineIconComponent">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> GuangdongIntercityLineIconComponent</h2>
+      <div class="badges">
+        <label for="c-3-gzmtr-guangdong-intercity-line-icon-props" class="badge ok as-toggle">5 prop types</label>
+        
+        <label for="c-3-gzmtr-guangdong-intercity-line-icon-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/gzmtr/line-icon/guangdong-intercity-line-icon.stories.tsx">gzmtr-guangdong-intercity-line-icon · ./src/gzmtr/line-icon/guangdong-intercity-line-icon.stories.tsx</div>
+    
+    <div class="hint">Renders the Guangdong Intercity line badge: the intercity pictogram beside
+fixed &quot;城际 / Intercity&quot; text, in the same box as a GZMTR LineIcon.
+Accepts SVG `&lt;g&gt;` props and a group ref.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-3-gzmtr-guangdong-intercity-line-icon-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-3-gzmtr-guangdong-intercity-line-icon-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">5 prop types</span>
+            </div>
+            <pre><code>Component: src/gzmtr/line-icon/guangdong-intercity-line-icon.tsx::default</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Badge background colour.
+ */
+backgroundColour: `#${string}`
+
+/**
+ * Class names for the outer group, Chinese name, and English name.
+ */
+classNames?: Partial&lt;Record&lt;&quot;wrapper&quot; | TextElementSelector, string | undefined&gt;&gt;
+
+/**
+ * Colour used for the icon strokes and line-name text.
+ */
+foregroundColour: &quot;#000&quot; | &quot;#fff&quot;
+
+/**
+ * Renders the badge in the passed/greyed-out style.
+ */
+passed?: boolean
+
+/**
+ * SVG text props for the Chinese and English names, respectively.
+ */
+textProps?: Partial&lt;Record&lt;TextElementSelector, Omit&lt;SVGProps&lt;SVGTextElement&gt;, &quot;className&quot;&gt;&gt;&gt;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { GuangdongIntercityLineIconComponent } from '@railmapgen/svg-assets';
+import { MonoColour } from '@railmapgen/rmg-palette-resources';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Guangdong Intercity Line Icon</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const GuangdongIntercityLineIcon = () =&gt; (
+  &lt;GuangdongIntercityLineIconComponent
+    foregroundColour={MonoColour.white}
+    backgroundColour=&quot;#17186A&quot;
+    classNames={{
+        zh: &#39;rmg-name__zh&#39;,
+        en: &#39;rmg-name__en&#39;,
+    }}
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="mtr-hsr-icon"
   class="card 
   no-error
@@ -852,7 +966,7 @@
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-3-mtr-hsr-icon-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-4-mtr-hsr-icon-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -866,7 +980,7 @@
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-3-mtr-hsr-icon-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-4-mtr-hsr-icon-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -910,7 +1024,7 @@
   no-info
   no-story-error
   no-story-warning
-  missing-api
+  
   no-doc-error"
   role="listitem"
   aria-label="IntercityIconComponent">
@@ -918,9 +1032,9 @@
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> IntercityIconComponent</h2>
       <div class="badges">
-        <span class="badge">no API description</span>
+        <label for="c-5-gzmtr-intercity-icon-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-4-gzmtr-intercity-icon-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-5-gzmtr-intercity-icon-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -934,15 +1048,34 @@
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-4-gzmtr-intercity-icon-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-5-gzmtr-intercity-icon-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  
+  <input id="c-5-gzmtr-intercity-icon-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
     
     
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">2 prop types</span>
+            </div>
+            <pre><code>Component: src/gzmtr/icons/intercity-icon.tsx::default</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Colour used for the pictogram tile fill. Defaults to white.
+ */
+backgroundColour?: string = &#39;#FFFFFF&#39;
+
+/**
+ * Colour used for the pictogram strokes. Defaults to black.
+ */
+foregroundColour?: string = &#39;#000000&#39;</code></pre>
+          </div>
+        </div>
     
         <div class="panel panel-stories">
           
@@ -986,9 +1119,9 @@
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> LineIconComponent</h2>
       <div class="badges">
-        <label for="c-5-gzmtr-line-icon-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-6-gzmtr-line-icon-props" class="badge ok as-toggle">8 prop types</label>
         
-        <label for="c-5-gzmtr-line-icon-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-6-gzmtr-line-icon-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
         
         
       </div>
@@ -1002,10 +1135,10 @@
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-5-gzmtr-line-icon-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-6-gzmtr-line-icon-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-5-gzmtr-line-icon-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-6-gzmtr-line-icon-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1114,9 +1247,9 @@ import { MonoColour } from '@railmapgen/rmg-palette-resources';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> MidpointStationComponent</h2>
       <div class="badges">
-        <label for="c-6-gzmtr-midpoint-station-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-7-gzmtr-midpoint-station-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-6-gzmtr-midpoint-station-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-7-gzmtr-midpoint-station-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -1130,10 +1263,10 @@ import { MonoColour } from '@railmapgen/rmg-palette-resources';</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-6-gzmtr-midpoint-station-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-7-gzmtr-midpoint-station-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-6-gzmtr-midpoint-station-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-7-gzmtr-midpoint-station-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1203,7 +1336,7 @@ clockwise?: boolean</code></pre>
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-7-mtr-ngong-ping-360-icon-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-8-mtr-ngong-ping-360-icon-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -1217,7 +1350,7 @@ clockwise?: boolean</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-7-mtr-ngong-ping-360-icon-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-8-mtr-ngong-ping-360-icon-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -1271,7 +1404,7 @@ clockwise?: boolean</code></pre>
       <div class="badges">
         <span class="badge">no API description</span>
         
-        <label for="c-8-gzmtr-railway-icon-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-9-gzmtr-railway-icon-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -1285,7 +1418,7 @@ clockwise?: boolean</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-8-gzmtr-railway-icon-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-9-gzmtr-railway-icon-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -1337,9 +1470,9 @@ clockwise?: boolean</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> StationNumberComponent</h2>
       <div class="badges">
-        <label for="c-9-fmetro-station-number-props" class="badge ok as-toggle">10 prop types</label>
+        <label for="c-10-fmetro-station-number-props" class="badge ok as-toggle">10 prop types</label>
         
-        <label for="c-9-fmetro-station-number-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-10-fmetro-station-number-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -1353,10 +1486,10 @@ clockwise?: boolean</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-9-fmetro-station-number-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-10-fmetro-station-number-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-9-fmetro-station-number-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-10-fmetro-station-number-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1472,9 +1605,9 @@ useSameScale?: boolean</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> StationNumberComponent</h2>
       <div class="badges">
-        <label for="c-10-gzmtr-station-number-props" class="badge ok as-toggle">10 prop types</label>
+        <label for="c-11-gzmtr-station-number-props" class="badge ok as-toggle">10 prop types</label>
         
-        <label for="c-10-gzmtr-station-number-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        <label for="c-11-gzmtr-station-number-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
         
         
       </div>
@@ -1488,10 +1621,10 @@ useSameScale?: boolean</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-10-gzmtr-station-number-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-11-gzmtr-station-number-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-10-gzmtr-station-number-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-11-gzmtr-station-number-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1608,9 +1741,9 @@ useSameScale?: boolean</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> WrappedDemo</h2>
       <div class="badges">
-        <label for="c-11-gzmtr-connecting-station-2026-err" class="badge err as-toggle">API error</label>
-        <label for="c-11-gzmtr-connecting-station-2026-info" class="badge info as-toggle">1 info</label>
-        <label for="c-11-gzmtr-connecting-station-2026-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-12-gzmtr-connecting-station-2026-err" class="badge err as-toggle">API error</label>
+        <label for="c-12-gzmtr-connecting-station-2026-info" class="badge info as-toggle">1 info</label>
+        <label for="c-12-gzmtr-connecting-station-2026-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -1622,9 +1755,9 @@ useSameScale?: boolean</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-11-gzmtr-connecting-station-2026-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-11-gzmtr-connecting-station-2026-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-11-gzmtr-connecting-station-2026-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-12-gzmtr-connecting-station-2026-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-12-gzmtr-connecting-station-2026-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-12-gzmtr-connecting-station-2026-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -1873,9 +2006,9 @@ import { ICON_FULL_HEIGHT } from '../constants';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> WrappedDemo</h2>
       <div class="badges">
-        <label for="c-12-gzmtr-interchange-station-2024-err" class="badge err as-toggle">API error</label>
-        <label for="c-12-gzmtr-interchange-station-2024-info" class="badge info as-toggle">1 info</label>
-        <label for="c-12-gzmtr-interchange-station-2024-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-13-gzmtr-interchange-station-2024-err" class="badge err as-toggle">API error</label>
+        <label for="c-13-gzmtr-interchange-station-2024-info" class="badge info as-toggle">1 info</label>
+        <label for="c-13-gzmtr-interchange-station-2024-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -1887,9 +2020,9 @@ import { ICON_FULL_HEIGHT } from '../constants';</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-12-gzmtr-interchange-station-2024-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-12-gzmtr-interchange-station-2024-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-12-gzmtr-interchange-station-2024-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-13-gzmtr-interchange-station-2024-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-13-gzmtr-interchange-station-2024-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-13-gzmtr-interchange-station-2024-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -2069,9 +2202,9 @@ export const InterchangeStation2024: Story = {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> WrappedDemo</h2>
       <div class="badges">
-        <label for="c-13-utils-svg-assets-context-err" class="badge err as-toggle">API error</label>
-        <label for="c-13-utils-svg-assets-context-info" class="badge info as-toggle">1 info</label>
-        <label for="c-13-utils-svg-assets-context-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-14-utils-svg-assets-context-err" class="badge err as-toggle">API error</label>
+        <label for="c-14-utils-svg-assets-context-info" class="badge info as-toggle">1 info</label>
+        <label for="c-14-utils-svg-assets-context-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -2083,9 +2216,9 @@ export const InterchangeStation2024: Story = {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-13-utils-svg-assets-context-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-13-utils-svg-assets-context-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-13-utils-svg-assets-context-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-14-utils-svg-assets-context-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-14-utils-svg-assets-context-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-14-utils-svg-assets-context-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   

@@ -1,0 +1,52 @@
+{
+  "components": {
+    "gzmtr-guangdong-intercity-line-icon": {
+      "id": "gzmtr-guangdong-intercity-line-icon",
+      "name": "GuangdongIntercityLineIconComponent",
+      "path": "./src/gzmtr/line-icon/guangdong-intercity-line-icon.stories.tsx",
+      "import": "import { GuangdongIntercityLineIconComponent } from '@railmapgen/svg-assets';\nimport { MonoColour } from '@railmapgen/rmg-palette-resources';",
+      "stories": {
+        "gzmtr-guangdong-intercity-line-icon--guangdong-intercity-line-icon": {
+          "id": "gzmtr-guangdong-intercity-line-icon--guangdong-intercity-line-icon",
+          "name": "Guangdong Intercity Line Icon",
+          "snippet": "const GuangdongIntercityLineIcon = () => (\n  <GuangdongIntercityLineIconComponent\n    foregroundColour={MonoColour.white}\n    backgroundColour=\"#17186A\"\n    classNames={{\n        zh: 'rmg-name__zh',\n        en: 'rmg-name__en',\n    }}\n  />\n);",
+          "template": [
+            "const GuangdongIntercityLineIcon = () => (\n  <GuangdongIntercityLineIconComponent",
+            {
+              "kind": "attr",
+              "arg": "foregroundColour",
+              "text": "\n    foregroundColour={MonoColour.white}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "backgroundColour",
+              "text": "\n    backgroundColour=\"#17186A\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "classNames",
+              "text": "\n    classNames={{\n        zh: 'rmg-name__zh',\n        en: 'rmg-name__en',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "foregroundColour",
+                "backgroundColour",
+                "classNames"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
